@@ -40,3 +40,7 @@ npm run dev
 
 > Fill this in 
 
+
+
+## Haunted dataset:
+https://www.kaggle.com/datasets/sujaykapadnis/haunted-places
