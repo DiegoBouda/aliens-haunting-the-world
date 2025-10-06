@@ -1,24 +1,23 @@
 # 520-Project-Tsoi-Bouda-Daswani
 
-Express + React app
+## Aliens Haunting the World
 
-Description: (briefly describe what the app does)
+### Description: 
 
-## Structure
+Visualizing alien sightings as well as haunted places across US to show the correlation to try and prove that aliens are already among us. 
+
+
+### Structure
 
 There are two directories in the __root__ of the project.
 
 * The Express server is in `server/`
-* The React app is in `metro-client/
+* The React app is in `hauntedAliens/
 * The server responds to API calls and serves the __built__ React app.
 
 There are 3 package.json files -- see what `scripts` they define.
 
-## Wireframes
-
-![Wireframes](./planning/wireframes.png)
-
-## Setup
+### Setup
 
 To install all the dependencies and build the React app run:
 
@@ -26,9 +25,9 @@ To install all the dependencies and build the React app run:
 npm run build
 ```
 
-## To run the app
+### To run the app
 
-### Just the client
+#### Just the client
 
 ```
 cd metro-client
@@ -41,6 +40,9 @@ npm run dev
 
 ### Client and Server
 
-
 > Fill this in 
 
+
+
+## Haunted dataset:
+https://www.kaggle.com/datasets/sujaykapadnis/haunted-places
