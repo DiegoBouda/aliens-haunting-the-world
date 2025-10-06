@@ -16,7 +16,7 @@ There are 3 package.json files -- see what `scripts` they define.
 
 ## Wireframes
 
-![Wireframes](./assets/wireframes.png)
+![Wireframes](./planning/wireframes.png)
 
 ## Setup
 
