@@ -14,6 +14,10 @@ There are two directories in the __root__ of the project.
 
 There are 3 package.json files -- see what `scripts` they define.
 
+## Wireframes
+
+![Wireframes](./assets/wireframes.png)
+
 ## Setup
 
 To install all the dependencies and build the React app run:
