@@ -19,6 +19,30 @@ We can see if there are any patterns between where people report UFO sightings v
 
 ## API
 
+### Endpoint 1: `/api/locations`
+- **GET** request
+- **Query params**: 
+  - `type` - filter by ufo, haunted, or show both
+  - `state` - optional state filter
+  - `startDate` and `endDate` - optional date range
+- **Returns**: Array of locations with coordinates, type, name, date, description
+- Used to get the markers for the map
+
+### Endpoint 2: `/api/statistics/regional`
+- **GET** request
+- **Query params**:
+  - `groupBy` - group by state or region
+- **Returns**: Counts of UFO vs haunted locations by area
+- Used for the bar chart data
+
+### Endpoint 3: `/api/timeline`
+- **GET** request
+- **Query params**:
+  - `type` - ufo, haunted, or both
+  - `startDate` and `endDate` - optional date range
+  - if none then it will default to whichever dataset starts later
+- **Returns**: Time series data showing report frequency over time
+- Used for the timeline chart
 
 
 ## Visualizations
@@ -115,3 +139,13 @@ The page scrolls vertically - map at top, then bar chart, then timeline. Each se
 
 ## Dependencies
 
+**Leaflet.js** - for the map
+- Easy to use, good docs, works great on mobile
+- Free map tiles, easy to customize markers
+- Perfect for what we need
+- Also experienced with it from the assignment
+
+**Chart.js** - for bar chart and timeline
+- Straightforward to set up, looks good by default
+- Has built-in animations which is nice
+- Responsive without extra work
