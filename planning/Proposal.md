@@ -3,38 +3,115 @@ Aliens Haunting the World
 
 ## Data
 
-### Haunted Places  DataSet: 
+### Haunted Places Dataset
 https://www.kaggle.com/datasets/sujaykapadnis/haunted-places
+- Locations of haunted places across the US
+- Has coordinates, descriptions, and other location info
 
-### Ufo Sighting
+### UFO Sightings Dataset
 https://www.kaggle.com/datasets/NUFORC/ufo-sightings
+- Database of UFO sighting reports
+- Includes dates, locations, and what people saw
 
+**Why this data is interesting**: 
+
+We can see if there are any patterns between where people report UFO sightings vs haunted places. Like, are certain states just more "paranormal" in general? Has one type of sighting become more common over time? It's a fun way to explore weird data and see if there are any surprising connections.
 
 ## API
 
-Describe 2 endpoints (3 for teams of 3) you'll create
+
 
 ## Visualizations
 
-What visualizations you'll build
-What story you want to tell with the data
-What users will learn
+### Map (View 1)
+Interactive US map with pins for each location. Different colors/icons for UFOs vs haunted places. When there's a ton of markers in one area, they'll cluster together so it doesn't get messy.
+
+Users can see which parts of the country have the most activity. Like where the UFO hotspots are? Are there more haunted places in a specific state or is it similar all over?
+
+### Bar Chart (View 2)
+Shows UFO vs haunted place counts side-by-side for each region. We'll add some funny captions like "Texas has way more UFO sightings than ghosts - aliens really like to dress up like CowBoys"
+
+This helps people quickly compare which phenomenon is more common in different areas.
+
+### Timeline (View 3)
+Line chart showing how reports have changed over the years. Two lines - one for UFOs, one for haunted places.
+
+People can see trends like whether UFO sightings peaked in the 90s or if certain decades had more paranormal activity. Maybe haunted place reports have stayed steady while UFO sightings have changed?
+
 
 ## Views
 
-Describe the different views/pages
-Team of 2: 2 views required
-Team of 3: 3 views required
+### View 1: Map
+- Full-width map as the main feature
+- Click any marker to see details (name, date, description)
+- Filter buttons to show just UFOs, just haunted places, or both
+- Can sort by date or location
+- Some text at the top explaining what you're looking at
+
+### View 2: Bar Chart
+- Animated bars comparing UFO vs haunted counts by region
+- Can sort alphabetically, by count, or by the ratio between them
+- Fun caption pointing out interesting stats
+- Description text above the chart
+
+### View 3: Timeline
+- Line chart over multiple years/decades
+- Shows trends for both types of sightings
+- Can filter by date range
+- Descriptive text explaining what the patterns mean
+
+The page scrolls vertically - map at top, then bar chart, then timeline. Each section takes up most of the screen so you focus on one visualization at a time.
+
 
 ## Functionality
 
-What user interactions will be possible?
-What will happen when users click, hover, etc.?
+### Map stuff:
+- Click markers to see info cards with details
+- Zoom and pan around the map
+- Toggle UFO/haunted filters on and off
+- Sort markers by different criteria
+
+### Bar chart stuff:
+- Hover to see exact numbers
+- Click a bar to maybe filter the map to that region (if we have time)
+- Sort bars different ways
+- Bars animate in when you scroll to them
+
+### Timeline stuff:
+- Hover over points to see specific data
+- Drag to select a time range
+- Toggle UFO/haunted lines on and off
+- Click points to see what happened that year
+
+### General stuff:
+- Works on phones, tablets, and computers
+- Smooth scrolling between sections
+- Loading spinners when fetching data
 
 ## Features and Priorities
 
-Core features vs. nice-to-have features you might cut if needed
+### Must have (core features):
+1. Map with markers for both datasets
+2. Basic filtering (show UFOs, haunted, or both)
+3. Click markers to see details
+4. Bar chart comparing regions
+5. Timeline showing trends
+6. Works on mobile
+7. Handles loading and errors properly
+
+### Should have (if time allows):
+1. Better filtering (by state, date range)
+2. Sorting options everywhere
+3. Marker clustering when there's too many in one spot
+4. Nice animations
+5. Interactive time selector on the timeline
+
+### Nice to have (might cut):
+1. Search bar to find specific places
+2. Auto-generated "fun facts" about the data
+3. Dark mode (for spooky vibes)
+4. Share specific views via URL
+5. Heatmap showing activity density
 
 ## Dependencies
 
-Which visualization library you'll use (D3.js, Chart.js, etc.) and why
