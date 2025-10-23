@@ -1,0 +1,21 @@
+{
+  "name": "520-project-tsoi-bouda-daswani",
+  "version": "1.0.0",
+  "description": "Aliens Haunting the world",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \\\"Error: no test specified\\\" && exit 1",
+    "start": "cd server && node bin/www",
+    "build": "cd client && npm install && npm run build && cd ../server && npm install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamdiegoritikroman/520-project-tsoi-bouda-daswani.git"
+  },
+  "author": "Ritik Daswani, Roman Tsoi, Diego Bouda",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamdiegoritikroman/520-project-tsoi-bouda-daswani/issues"
+  },
+  "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamdiegoritikroman/520-project-tsoi-bouda-daswani#readme"
+}
