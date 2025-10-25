@@ -87,9 +87,9 @@ export function cleanUfo(records) {
 export async function seed() {
   try {
     await client.connect();
-    const db = client.db(process.env.DB_NAME);
-    const hauntedCol = db.collection(process.env.HAUNTED_COLLECTION);
-    const ufoCol = db.collection(process.env.UFO_COLLECTION);
+    const db = client.db('proj');
+    const hauntedCol = db.collection('haunted');
+    const ufoCol = db.collection('ufo');
 
     const hauntedRaw = await loadCSV('./data/haunted_places.csv');
     const ufoRaw = await loadCSV('./data/ufo_sightings.csv');

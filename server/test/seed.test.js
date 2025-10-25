@@ -10,16 +10,13 @@ chai.use(chaiAsPromised);
 const expect = chai.expect;
 
 describe('Seeding code', () => {
-
-  // eslint-disable-next-line no-unused-vars
-  let clientStub;
   
-  before(() => {
+  beforeEach(() => {
     clientStub = sinon.stub(MongoClient.prototype, 'connect').resolves();
     sinon.stub(MongoClient.prototype, 'close').resolves();
   });
 
-  after(() => {
+  afterEach(() => {
     sinon.restore();
   });
 
