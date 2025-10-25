@@ -86,8 +86,8 @@ async function seed() {
   try {
     await client.connect();
     const db = client.db(process.env.DB_NAME);
-    const hauntedCol = db.collection(process.env.UFO_COLLECTION);
-    const ufoCol = db.collection(process.env.HAUNTED_COLLECTION);
+    const hauntedCol = db.collection(process.env.HAUNTED_COLLECTION);
+    const ufoCol = db.collection(process.env.UFO_COLLECTION);
 
     const hauntedRaw = await loadCSV('./server/data/haunted_places.csv');
     const ufoRaw = await loadCSV('./server/data/ufo_sightings.csv');

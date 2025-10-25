@@ -2,7 +2,7 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import dotenv from 'dotenv';
 dotenv.config();
-const dbUrl = process.env.ATLAS_URI;
+const dbUrl = process.env.ATLAS_URI_DEV;
 
 let instance = null;
 
