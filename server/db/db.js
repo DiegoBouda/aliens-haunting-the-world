@@ -1,7 +1,7 @@
 
 import { MongoClient, ServerApiVersion } from 'mongodb';
-import process from 'node:process';
-process.loadEnvFile();
+import dotenv from 'dotenv';
+dotenv.config();
 const dbUrl = process.env.ATLAS_URI;
 
 let instance = null;
