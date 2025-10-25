@@ -7,16 +7,15 @@ process.loadEnvFile();
 const router = express.Router();
 
 await db.connect(process.env.DB_NAME);
-db.setCollection('aliens')
+db.setCollection(process.env.UFO_COLLECTION);
 
 router.get('/', async (req, res) => {
-    try{
-        const ufos = await db.readAll();
-        res.json(ufos);
-    }
-    catch(err){
-        res.status(500).json({error: "Error getting UFOs" + err});
-    }
+  try{
+    const ufos = await db.readAll();
+    res.json(ufos);
+  }catch(err){
+    res.status(500).json({error: 'Error getting UFOs' + err});
+  }
 });
 
 export default router;

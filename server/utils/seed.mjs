@@ -1,6 +1,6 @@
-import { MongoClient } from "mongodb";
-import * as fs from "fs/promises";
-import dotenv from "dotenv";
+import { MongoClient } from 'mongodb';
+import * as fs from 'fs/promises';
+import dotenv from 'dotenv';
 
 dotenv.config();
 
@@ -9,7 +9,7 @@ const client = new MongoClient(uri);
 
 function parseLine(line) {
   const result = [];
-  let current = "";
+  let current = '';
   let inQuotes = false;
 
   for (let i = 0; i < line.length; i++) {
@@ -17,29 +17,29 @@ function parseLine(line) {
 
     if (char === '"' && line[i - 1] !== '\\') {
       inQuotes = !inQuotes;
-      continue; // skip the quote itself
+      continue;
     }
 
-    if (char === "," && !inQuotes) {
+    if (char === ',' && !inQuotes) {
       result.push(current.trim());
-      current = "";
+      current = '';
     } else {
       current += char;
     }
   }
-  result.push(current.trim()); // push the last value
+  result.push(current.trim());
   return result;
 }
 
 async function loadCSV(path) {
-  const raw = await fs.readFile(path, "utf-8");
+  const raw = await fs.readFile(path, 'utf-8');
   const lines = raw.trim().split(/\r?\n/);
-  const headers = parseLine(lines[0]); // parse headers too
+  const headers = parseLine(lines[0]);
 
   return lines.slice(1).map((line) => {
     const parts = parseLine(line);
     const obj = {};
-    headers.forEach((h, i) => (obj[h.trim()] = parts[i] ? parts[i].trim() : ""));
+    headers.forEach((h, i) => (obj[h.trim()] = parts[i] ? parts[i].trim() : ''));
     return obj;
   });
 }
@@ -53,14 +53,14 @@ function cleanHaunted(records) {
       return (
         !isNaN(lat) &&
         !isNaN(lon) &&
-        r.country.toLowerCase() === "united states"
+        r.country.toLowerCase() === 'united states'
       );
     })
     .map((r) => ({
       city: r.city,
       state: r.state,
       description: r.description,
-      location: { type: "Point", coordinates: [Number(r.longitude), Number(r.latitude)] },
+      location: { type: 'Point', coordinates: [Number(r.longitude), Number(r.latitude)] },
     }));
 }
 
@@ -69,36 +69,36 @@ function cleanUfo(records) {
     .filter((r) => {
       const lat = Number(r.latitude);
       const lon = Number(r.longitude);
-      return !isNaN(lat) && !isNaN(lon) && r.country.toLowerCase() === "us";
+      return !isNaN(lat) && !isNaN(lon) && r.country.toLowerCase() === 'us';
     })
     .map((r) => ({
       datetime: r.datetime,
       city: r.city,
       state: r.state,
       shape: r.shape,
-      duration: r["duration (seconds)"],
+      duration: r['duration (seconds)'],
       comments: r.comments,
-      location: { type: "Point", coordinates: [Number(r.longitude), Number(r.latitude)] },
+      location: { type: 'Point', coordinates: [Number(r.longitude), Number(r.latitude)] },
     }));
 }
 
 async function seed() {
   try {
     await client.connect();
-    const db = client.db("proj");
-    const hauntedCol = db.collection("haunted");
-    const ufoCol = db.collection("ufo");
+    const db = client.db(process.env.DB_NAME);
+    const hauntedCol = db.collection(process.env.UFO_COLLECTION);
+    const ufoCol = db.collection(process.env.HAUNTED_COLLECTION);
 
-    const hauntedRaw = await loadCSV("./server/data/haunted_places.csv");
-    const ufoRaw = await loadCSV("./server/data/ufo_sightings.csv");
+    const hauntedRaw = await loadCSV('./server/data/haunted_places.csv');
+    const ufoRaw = await loadCSV('./server/data/ufo_sightings.csv');
 
-    console.log("Raw");
+    console.log('Raw');
     console.log(hauntedRaw.length);
-    console.log(ufoRaw.length)
+    console.log(ufoRaw.length);
 
     const haunted = cleanHaunted(hauntedRaw);
     const ufo = cleanUfo(ufoRaw);
-    console.log("Clean");
+    console.log('Clean');
     console.log(haunted.length);
     console.log(ufo.length);
 
