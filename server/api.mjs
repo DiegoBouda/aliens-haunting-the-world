@@ -1,5 +1,6 @@
 import express from 'express';
 import hauntedRouter from './routers/hauntedRouter.js';
+import ufoRouter from './routers/ufoRouter.js';
 
 const app = express();
 const PORT = 3000;
@@ -11,6 +12,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/haunted', hauntedRouter);
+
+app.use('/api/ufo', ufoRouter);
 
 app.listen(PORT, () => {
   console.log(`Server listening on http://localhost:${PORT}`);

@@ -91,8 +91,8 @@ export async function seed() {
     const hauntedCol = db.collection('haunted');
     const ufoCol = db.collection('ufo');
 
-    const hauntedRaw = await loadCSV('./server/data/haunted_places.csv');
-    const ufoRaw = await loadCSV('./server/data/ufo_sightings.csv');
+    const hauntedRaw = await loadCSV('./data/haunted_places.csv');
+    const ufoRaw = await loadCSV('./data/ufo_sightings.csv');
 
     console.log('Raw');
     console.log(hauntedRaw.length);
