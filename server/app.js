@@ -21,6 +21,4 @@ app.get('/', (req, res) => {
 
 await db.connect(process.env.DB_NAME);
 
-
-
 export default app;
