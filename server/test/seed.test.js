@@ -14,20 +14,20 @@ describe('Seeding code', () => {
   // eslint-disable-next-line no-unused-vars
   let clientStub;
   
-  beforeEach(() => {
+  before(() => {
     clientStub = sinon.stub(MongoClient.prototype, 'connect').resolves();
     sinon.stub(MongoClient.prototype, 'close').resolves();
   });
 
-  afterEach(() => {
+  after(() => {
     sinon.restore();
   });
 
   it('cleanHaunted filters and converts correctly', () => {
     const input = [
-      { city: 'A', state: 'X', latitude: '12', longitude: '-70',
+      { city: 'a', state: 'b', latitude: '12', longitude: '-70',
         country: 'United States', description: 'desc' },
-      { city: 'B', state: 'Y', latitude: '10', longitude: '-60',
+      { city: 'c', state: 'd', latitude: '10', longitude: '-60',
         country: 'Canada', description: 'desc' }
     ];
     const result = cleanHaunted(input);
