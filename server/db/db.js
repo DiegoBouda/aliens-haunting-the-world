@@ -46,8 +46,12 @@ class DB {
     this.collection = null;
   }
   //your additional queries here
-  readAll() {
-    return instance.collection.find().project({ _id: 0 }).toArray();
+  readAll(collectionName) {
+    return instance.db.collection(collectionName).find().project({ _id: 0 }).toArray();
+  }
+
+  findLimited(collectionName, limit = 5) {
+    return instance.db.collection(collectionName).find({}).limit(limit).toArray();
   }
 }
 
