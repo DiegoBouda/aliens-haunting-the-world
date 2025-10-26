@@ -4,10 +4,13 @@ import { MongoClient } from 'mongodb';
 import * as fs from 'fs/promises';
 import dotenv from 'dotenv';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const uri = process.env.ATLAS_URI_DEV || process.env.ATLAS_URI_PROD;
-const client = new MongoClient(uri);
+let client;
+if (uri) {
+  client = new MongoClient(uri);
+}
 
 function parseLine(line) {
   const result = [];
@@ -85,6 +88,10 @@ export function cleanUfo(records) {
 }
 
 export async function seed() {
+  if (!client) {
+    console.log('No database URI configured, skipping seed');
+    return;  
+  }
   try {
     await client.connect();
     const db = client.db('proj');
@@ -119,6 +126,6 @@ export async function seed() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === `file://${process.argv[1]}` && process.env.NODE_ENV !== 'test') {
   seed();
 }

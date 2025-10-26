@@ -79,7 +79,7 @@ test-server:
   dependencies:
     - install-server
   script:
-    - cd server && npm test
+    - cd server && NODE_ENV=test npm test
   allow_failure: false
 
 build-client:
