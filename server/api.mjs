@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import express from 'express';
 import hauntedRouter from './routers/hauntedRouter.js';
 import ufoRouter from './routers/ufoRouter.js';
