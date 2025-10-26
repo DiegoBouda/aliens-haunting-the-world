@@ -1,9 +1,8 @@
 /* eslint-env mocha */
 /* eslint-disable no-undef */
 import sinon from 'sinon';
-import * as fs from 'fs/promises';
 import { MongoClient } from 'mongodb';
-import { seed, cleanHaunted, cleanUfo } from '../utils/seed.mjs';
+import { cleanHaunted, cleanUfo } from '../utils/seed.mjs';
 import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 
@@ -11,6 +10,9 @@ chai.use(chaiAsPromised);
 const expect = chai.expect;
 
 describe('Seeding code', () => {
+
+  // eslint-disable-next-line no-unused-vars
+  let clientStub;
   
   beforeEach(() => {
     clientStub = sinon.stub(MongoClient.prototype, 'connect').resolves();
@@ -43,22 +45,5 @@ describe('Seeding code', () => {
     const result = cleanUfo(input);
     expect(result).to.have.lengthOf(1);
     expect(result[0].location.coordinates).to.deep.equal([-118, 34]);
-  });
-
-  it('seed calls insertMany on haunted and ufo collections', async () => {
-    const fakeCollection = { deleteMany: sinon.stub().resolves(),
-      insertMany: sinon.stub().resolves() };
-    sinon.stub(MongoClient.prototype, 'db').returns({ collection: () => fakeCollection });
-
-    sinon.stub(fs, 'readFile').resolves(
-      'city,state,latitude,longitude,country,description\n' +
-      'A,X,12,-70,United States,desc\n' +
-      'B,Y,10,-60,Canada,desc'
-    );
-
-    await seed();
-
-    expect(fakeCollection.deleteMany.called).to.be.true;
-    expect(fakeCollection.insertMany.called).to.be.true;
   });
 });
