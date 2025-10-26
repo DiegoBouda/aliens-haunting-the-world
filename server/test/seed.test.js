@@ -10,6 +10,9 @@ chai.use(chaiAsPromised);
 const expect = chai.expect;
 
 describe('Seeding code', () => {
+
+  // eslint-disable-next-line no-unused-vars
+  let clientStub;
   
   beforeEach(() => {
     clientStub = sinon.stub(MongoClient.prototype, 'connect').resolves();
