@@ -8,6 +8,7 @@ workflow:
     - if: $CI_COMMIT_BRANCH == "staging"
 
 stages:
+  - install
   - lint
   - test
   - build
@@ -24,7 +25,7 @@ default:
       - client/.npm/
 
 install-server:
-  stage: lint
+  stage: install
   cache:
     key: 
       prefix: $CI_COMMIT_REF_NAME
@@ -49,7 +50,7 @@ lint-server:
   allow_failure: false
 
 install-client:
-  stage: lint
+  stage: install
   cache:
     key: 
       prefix: $CI_COMMIT_REF_NAME
