@@ -119,4 +119,6 @@ export async function seed() {
   }
 }
 
-seed();
+if (import.meta.url === `file://${process.argv[1]}`) {
+  seed();
+}

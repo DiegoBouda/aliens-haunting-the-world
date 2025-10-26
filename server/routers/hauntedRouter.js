@@ -1,8 +1,5 @@
-
 import express from 'express';
 import { db } from '../db/db.js';
-import process from 'node:process';
-process.loadEnvFile();
 
 const router = express.Router();
 
