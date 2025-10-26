@@ -19,6 +19,4 @@ app.get('/', (req, res) => {
   res.send('Hello from the backend server!');
 });
 
-await db.connect(process.env.DB_NAME);
-
 export default app;
