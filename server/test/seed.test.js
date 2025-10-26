@@ -14,12 +14,12 @@ describe('Seeding code', () => {
   // eslint-disable-next-line no-unused-vars
   let clientStub;
   
-  beforeEach(() => {
+  before(() => {
     clientStub = sinon.stub(MongoClient.prototype, 'connect').resolves();
     sinon.stub(MongoClient.prototype, 'close').resolves();
   });
 
-  afterEach(() => {
+  after(() => {
     sinon.restore();
   });
 
