@@ -1,6 +1,6 @@
 /* eslint-env mocha */
 /* eslint-disable no-undef */
-import app from '../api.mjs';
+import app from '../app.js';
 import request from 'supertest';
 import * as chai from 'chai';
 const expect = chai.expect;

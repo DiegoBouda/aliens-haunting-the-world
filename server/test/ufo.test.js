@@ -3,7 +3,7 @@
 import request from 'supertest';
 import { expect } from 'chai';
 import sinon from 'sinon';
-import app from '../api.mjs';
+import app from '../app.js';
 import { db } from '../db/db.js';
 
 let stubReadAll;
