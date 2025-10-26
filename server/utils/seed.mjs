@@ -1,3 +1,5 @@
+/* eslint-disable dot-location */
+/* eslint-disable no-console */
 import { MongoClient } from 'mongodb';
 import * as fs from 'fs/promises';
 import dotenv from 'dotenv';
@@ -17,7 +19,7 @@ function parseLine(line) {
 
     if (char === '"' && line[i - 1] !== '\\') {
       inQuotes = !inQuotes;
-      continue;
+      continue; 
     }
 
     if (char === ',' && !inQuotes) {
@@ -27,11 +29,11 @@ function parseLine(line) {
       current += char;
     }
   }
-  result.push(current.trim());
+  result.push(current.trim()); 
   return result;
 }
 
-async function loadCSV(path) {
+export async function loadCSV(path) {
   const raw = await fs.readFile(path, 'utf-8');
   const lines = raw.trim().split(/\r?\n/);
   const headers = parseLine(lines[0]);
@@ -39,13 +41,13 @@ async function loadCSV(path) {
   return lines.slice(1).map((line) => {
     const parts = parseLine(line);
     const obj = {};
-    headers.forEach((h, i) => (obj[h.trim()] = parts[i] ? parts[i].trim() : ''));
+    headers.forEach((h, i) => obj[h.trim()] = parts[i] ? parts[i].trim() : '');
     return obj;
   });
 }
 
 
-function cleanHaunted(records) {
+export function cleanHaunted(records) {
   return records
     .filter((r) => {
       const lat = Number(r.latitude);
@@ -64,7 +66,7 @@ function cleanHaunted(records) {
     }));
 }
 
-function cleanUfo(records) {
+export function cleanUfo(records) {
   return records
     .filter((r) => {
       const lat = Number(r.latitude);
@@ -82,15 +84,15 @@ function cleanUfo(records) {
     }));
 }
 
-async function seed() {
+export async function seed() {
   try {
     await client.connect();
-    const db = client.db(process.env.DB_NAME);
-    const hauntedCol = db.collection(process.env.HAUNTED_COLLECTION);
-    const ufoCol = db.collection(process.env.UFO_COLLECTION);
+    const db = client.db('proj');
+    const hauntedCol = db.collection('haunted');
+    const ufoCol = db.collection('ufo');
 
-    const hauntedRaw = await loadCSV('./server/data/haunted_places.csv');
-    const ufoRaw = await loadCSV('./server/data/ufo_sightings.csv');
+    const hauntedRaw = await loadCSV('./data/haunted_places.csv');
+    const ufoRaw = await loadCSV('./data/ufo_sightings.csv');
 
     console.log('Raw');
     console.log(hauntedRaw.length);
