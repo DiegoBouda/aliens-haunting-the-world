@@ -38,7 +38,7 @@ install-server:
     when: always
     expire_in: 1 days
     paths:
-      - server/node_modules/
+      - node_modules/
 
 lint-server:
   stage: lint
@@ -63,7 +63,7 @@ install-client:
     when: always
     expire_in: 1 days
     paths:
-      - client/node_modules/
+      - node_modules/
 
 lint-client:
   stage: lint
