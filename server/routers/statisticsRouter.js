@@ -37,12 +37,13 @@ router.get('/test', (req, res) => {
 router.get('/', async (req, res) => {
   try{
     const groupBy = req.query.groupBy || 'state';
-    const [ufoStats, hauntedStats] = await Promise.all([
-      db.getUfoStats(groupBy),
-      db.getHauntedStats(groupBy)
-    ])
+    await db.setCollection('ufo');
+    const ufoStats = await db.getUfoStats(groupBy);
+    
+    await db.setCollection('haunted'); 
+    const hauntedStats = await db.getHauntedStats(groupBy);
 
-    const statsMap = [];
+    const statsMap = {};
     if (groupBy === 'state') {
       
       ufoStats.forEach(ufo => {
