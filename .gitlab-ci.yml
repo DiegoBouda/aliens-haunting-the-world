@@ -93,8 +93,8 @@ build-client:
       - main
       - master
       - staging
-  # artifacts:
-  #   expire_in: 1 days
-  #   when: on_success
-  #   paths:
-  #     - client/dist/
+  artifacts:
+    expire_in: 1 days
+    when: on_success
+    paths:
+      - client/build
