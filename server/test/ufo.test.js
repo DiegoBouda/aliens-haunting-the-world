@@ -10,6 +10,8 @@ let stubReadAll;
 
 describe('UFO Router', () => {
   before(() => {
+    sinon.stub(db, 'connect').resolves();
+    
     stubReadAll = sinon.stub(db, 'readAll');
 
     stubReadAll.resolves([
@@ -42,5 +44,6 @@ describe('UFO Router', () => {
 
   after(() => {
     stubReadAll.restore();
+    sinon.restore();
   });
 });
