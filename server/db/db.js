@@ -47,9 +47,36 @@ class DB {
     this.collection = null;
   }
   //your additional queries here
-  readAll(collectionName) {
-    return instance.db.collection(collectionName).find().project({ _id: 0 }).toArray();
+  readAll() {
+    return instance.collection.find().project({ _id: 0 }).toArray();
   }
+  
+  getHauntedStats(groupBy = 'state') {
+    if (!instance.collection) {
+      throw new Error('Collection is not set');
+    } else {
+      return instance.collection.aggregate([
+        { $group: { _id: `$${groupBy}`, count: { $sum: 1 } } },
+        { $project: { _id: 0, area: '$_id', hauntedCount: `$count` } },
+        { $sort: { hauntedCount: -1 } }
+      ]).toArray();
+    }
+  }
+  getUfoStats(groupBy = 'state') {
+    if (!instance.collection) {
+      throw new Error('Collection is not set');
+    } else {
+      return instance.collection.aggregate([
+        { $group: { _id: `$${groupBy}`, count: { $sum: 1 } } },
+        { $project: { _id: 0, area: '$_id', ufoCount: `$count` } },
+        { $sort: { count: -1 } }
+      ]).toArray();
+    }
+    
+  }
+  // readAll(collectionName) {
+  //   return instance.db.collection(collectionName).find().project({ _id: 0 }).toArray();
+  // }
 
   findLimited(collectionName, limit = 5) {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();

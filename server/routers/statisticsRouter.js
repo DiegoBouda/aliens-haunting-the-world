@@ -1,7 +1,25 @@
+import e from 'express';
 import express from 'express';
 const router = express.Router();
 
-router.get('/', (req, res) => {
+const statesMap = {
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas',
+  CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
+  FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho',
+  IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas',
+  KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland',
+  MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi',
+  MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada',
+  NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York',
+  NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+  OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+  SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah',
+  VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia',
+  WI: 'Wisconsin', WY: 'Wyoming'
+};
+
+
+router.get('/test', (req, res) => {
   const { groupBy } = req.query;
   // eslint-disable-next-line no-console
   console.log('Received groupBy param:', groupBy);
@@ -16,4 +34,35 @@ router.get('/', (req, res) => {
   res.json(sampleStats);
 });
 
+router.get('/', async (req, res) => {
+  try{
+    const groupBy = req.query.groupBy || 'state';
+    const [ufoStats, hauntedStats] = await Promise.all([
+      db.getUfoStats(groupBy),
+      db.getHauntedStats(groupBy)
+    ])
+
+    const statsMap = [];
+    if (groupBy === 'state') {
+      
+      ufoStats.forEach(ufo => {
+        const area = statesMap[ufo.area.toUpperCase()] || ufo.area;
+        if (!statsMap[area]) statsMap[area] = { area, ufo: 0, haunted: 0 };
+        statsMap[area].ufo = ufo.ufoCount;
+      });
+
+      hauntedStats.forEach(haunted => {
+        const area = haunted.area; 
+        if (!statsMap[area]) statsMap[area] = { area, ufo: 0, haunted: 0 };
+        statsMap[area].haunted = haunted.hauntedCount;
+      });
+
+      const statsArray = Object.values(statsMap).sort((a, b) => a.area.localeCompare(b.area));
+      res.json(statsArray);
+    }
+  } catch(error) {
+    console.error('Error getting stats:', error);
+    res.status(500).json({ error: 'Error getting stats' });
+  }
+});
 export default router;
