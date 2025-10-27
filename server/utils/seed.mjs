@@ -4,6 +4,12 @@ import { MongoClient } from 'mongodb';
 import * as fs from 'fs/promises';
 import dotenv from 'dotenv';
 
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+
+
 dotenv.config({ quiet: true });
 
 const uri = process.env.ATLAS_URI_DEV || process.env.ATLAS_URI_PROD;
@@ -12,7 +18,7 @@ if (uri) {
   client = new MongoClient(uri);
 }
 
-function parseLine(line) {
+export function parseLine(line) {
   const result = [];
   let current = '';
   let inQuotes = false;
@@ -98,8 +104,8 @@ export async function seed() {
     const hauntedCol = db.collection('haunted');
     const ufoCol = db.collection('ufo');
 
-    const hauntedRaw = await loadCSV('./data/haunted_places.csv');
-    const ufoRaw = await loadCSV('./data/ufo_sightings.csv');
+    const hauntedRaw = await loadCSV('./server/data/haunted_places.csv');
+    const ufoRaw = await loadCSV('./server/data/ufo_sightings.csv');
 
     console.log('Raw');
     console.log(hauntedRaw.length);
@@ -126,6 +132,6 @@ export async function seed() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}` && process.env.NODE_ENV !== 'test') {
+if (path.resolve(process.argv[1]) === __filename && process.env.NODE_ENV !== 'test') {
   seed();
 }
