@@ -78,6 +78,35 @@ class DB {
   //   return instance.db.collection(collectionName).find().project({ _id: 0 }).toArray();
   // }
 
+  async getLocations(collectionName) {
+    if (!collectionName) {
+      throw new Error('Collection name not defined');
+    }
+
+    await this.setCollection(collectionName);
+
+    const results = await instance.collection.aggregate([
+      {
+        $match: {
+          'location.type': 'Point',
+          'location.coordinates': { $exists: true, $type: 'array' }
+        }
+      },
+      {
+        $project: {
+          _id: 0,
+          coordinates: '$location.coordinates'
+        }
+      }
+    ]).toArray();
+
+    return results.map(doc => ({
+      type: collectionName,
+      coordinates: doc.coordinates
+    }));
+  }
+
+
   findLimited(collectionName, limit = 5) {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();
   }
