@@ -1,5 +1,5 @@
-import e from 'express';
 import express from 'express';
+import { db } from '../db/db.js';
 const router = express.Router();
 
 const statesMap = {
