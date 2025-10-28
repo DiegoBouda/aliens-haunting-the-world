@@ -53,21 +53,12 @@ describe('Seeding code', () => {
 
 
   it('should parse CSV correctly', async () => {
-    const csvFileContent = `name,age,city
-  John,25,New York
-  Jane,30,Los Angeles
-  `;
-
-    const tmpFilePath = path.join(os.tmpdir(), 'test.csv');
-    await fs.writeFile(tmpFilePath, csvFileContent);
-
-    const result = await loadCSV(tmpFilePath);
+  
+    const result = await loadCSV('./data/testFile.csv');
     expect(result).to.deep.equal([
       { name: 'John', age: '25', city: 'New York' },
       { name: 'Jane', age: '30', city: 'Los Angeles' }
     ]);
-
-    await fs.unlink(tmpFilePath);
   });
 
   it('parses a simple CSV line correctly', () => {
