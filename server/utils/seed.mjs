@@ -84,19 +84,19 @@ export async function loadCSV(path) {
  */
 export function cleanHaunted(records) {
   return records.filter((r) => {
-      const lat = Number(r.latitude);
-      const lon = Number(r.longitude);
-      return (
-        !isNaN(lat) &&
-        !isNaN(lon) &&
-        r.country.toLowerCase() === 'united states'
-      );
-    }).map((r) => ({
-      city: r.city,
-      state: r.state,
-      description: r.description,
-      location: { type: 'Point', coordinates: [Number(r.longitude), Number(r.latitude)] },
-    }));
+    const lat = Number(r.latitude);
+    const lon = Number(r.longitude);
+    return (
+      !isNaN(lat) &&
+      !isNaN(lon) &&
+      r.country.toLowerCase() === 'united states'
+    );
+  }).map((r) => ({
+    city: r.city,
+    state: r.state,
+    description: r.description,
+    location: { type: 'Point', coordinates: [Number(r.longitude), Number(r.latitude)] },
+  }));
 }
 
 /**
@@ -117,18 +117,18 @@ export function cleanHaunted(records) {
  */
 export function cleanUfo(records) {
   return records.filter((r) => {
-      const lat = Number(r.latitude);
-      const lon = Number(r.longitude);
-      return !isNaN(lat) && !isNaN(lon) && r.country.toLowerCase() === 'us';
-    }).map((r) => ({
-      datetime: r.datetime,
-      city: r.city,
-      state: r.state,
-      shape: r.shape,
-      duration: r['duration (seconds)'],
-      comments: r.comments,
-      location: { type: 'Point', coordinates: [Number(r.longitude), Number(r.latitude)] },
-    }));
+    const lat = Number(r.latitude);
+    const lon = Number(r.longitude);
+    return !isNaN(lat) && !isNaN(lon) && r.country.toLowerCase() === 'us';
+  }).map((r) => ({
+    datetime: r.datetime,
+    city: r.city,
+    state: r.state,
+    shape: r.shape,
+    duration: r['duration (seconds)'],
+    comments: r.comments,
+    location: { type: 'Point', coordinates: [Number(r.longitude), Number(r.latitude)] },
+  }));
 }
 
 /**
