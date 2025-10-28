@@ -1,6 +1,5 @@
 import express from 'express';
 import { db } from '../db/db.js';
-import { stat } from 'node:fs';
 const router = express.Router();
 
 const statesMap = {
@@ -63,8 +62,8 @@ router.get('/', async (req, res) => {
       statsArray = Object.values(statsMap).sort((a, b) => a.area.localeCompare(b.area));
     }
 
-    //Ignoring DC and Washington DC as they are not states but a district. Also took into account its data 
-    // which was minimal so decided to ignore it
+    //Ignoring DC and Washington DC as they are not states but a district. 
+    // Also took into account its data which was minimal so decided to ignore it
     statsArray = statsArray.filter(stat =>
       stat.area.toLowerCase() !== 'dc' && stat.area.toLowerCase() !== 'washington dc'
     );
