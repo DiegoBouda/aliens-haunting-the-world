@@ -83,8 +83,7 @@ export async function loadCSV(path) {
  * @returns {Array<Object>} - The filtered and converted array of haunted place records.
  */
 export function cleanHaunted(records) {
-  return records
-    .filter((r) => {
+  return records.filter((r) => {
       const lat = Number(r.latitude);
       const lon = Number(r.longitude);
       return (
@@ -92,8 +91,7 @@ export function cleanHaunted(records) {
         !isNaN(lon) &&
         r.country.toLowerCase() === 'united states'
       );
-    })
-    .map((r) => ({
+    }).map((r) => ({
       city: r.city,
       state: r.state,
       description: r.description,
@@ -118,13 +116,11 @@ export function cleanHaunted(records) {
  * @returns {Array<Object>} - The filtered and converted array of UFO sighting records.
  */
 export function cleanUfo(records) {
-  return records
-    .filter((r) => {
+  return records.filter((r) => {
       const lat = Number(r.latitude);
       const lon = Number(r.longitude);
       return !isNaN(lat) && !isNaN(lon) && r.country.toLowerCase() === 'us';
-    })
-    .map((r) => ({
+    }).map((r) => ({
       datetime: r.datetime,
       city: r.city,
       state: r.state,

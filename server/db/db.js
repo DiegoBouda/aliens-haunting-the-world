@@ -59,7 +59,9 @@ class DB {
   /**
    * Retrieves statistics about haunted locations, grouped by the specified field.
    * @param {string} [groupBy='state'] - The field to group the results by. Defaults to 'state'.
-   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the area and the count of haunted locations.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the area 
+   * and the count of haunted locations.
+   * 
    * @throws {Error} If the collection is not set.
    */
   getHauntedStats(groupBy = 'state') {
@@ -76,7 +78,9 @@ class DB {
   /**
    * Retrieves statistics about UFO sightings, grouped by the specified field.
    * @param {string} [groupBy='state'] - The field to group the results by. Defaults to 'state'.
-   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the area and the count of UFO sightings.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the area 
+   * and the count of UFO sightings.
+   * 
    * @throws {Error} If the collection is not set.
    */
   getUfoStats(groupBy = 'state') {
@@ -95,7 +99,9 @@ class DB {
   /**
    * Retrieves locations from the specified collection.
    * @param {string} collectionName - The name of the collection to retrieve locations from.
-   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the type and coordinates of the locations.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the
+   * type and coordinates of the locations.
+   * 
    * @throws {Error} If the collection name is not defined.
    */
   async getLocations(collectionName) {
@@ -131,7 +137,8 @@ class DB {
    * Finds a limited number of documents in the specified collection.
    * @param {string} collectionName - The name of the collection to search in.
    * @param {number} [limit=5] - The maximum number of documents to return.
-   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the found documents.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of objects 
+   * containing the found documents.
    */
   findLimited(collectionName, limit = 5) {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();
