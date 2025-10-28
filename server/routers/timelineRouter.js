@@ -3,7 +3,6 @@ const router = express.Router();
 
 router.get('/', (req, res) => {
   const { type, startDate, endDate } = req.query;
-  // eslint-disable-next-line no-console
   console.log('Received query params:', { type, startDate, endDate });
 
   const sampleTimeline = [

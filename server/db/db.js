@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import dotenv from 'dotenv';
 import path from 'node:path';
@@ -49,10 +47,21 @@ class DB {
     this.collection = null;
   }
   //your additional queries here
+  
+  /**
+   * Read all documents from the collection.
+   * @returns {Promise<Array<Object>>} Resolves with an array of documents without the _id field.
+   */
   readAll() {
     return instance.collection.find().project({ _id: 0 }).toArray();
   }
   
+  /**
+   * Retrieves statistics about haunted locations, grouped by the specified field.
+   * @param {string} [groupBy='state'] - The field to group the results by. Defaults to 'state'.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the area and the count of haunted locations.
+   * @throws {Error} If the collection is not set.
+   */
   getHauntedStats(groupBy = 'state') {
     if (!instance.collection) {
       throw new Error('Collection is not set');
@@ -64,6 +73,12 @@ class DB {
       ]).toArray();
     }
   }
+  /**
+   * Retrieves statistics about UFO sightings, grouped by the specified field.
+   * @param {string} [groupBy='state'] - The field to group the results by. Defaults to 'state'.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the area and the count of UFO sightings.
+   * @throws {Error} If the collection is not set.
+   */
   getUfoStats(groupBy = 'state') {
     if (!instance.collection) {
       throw new Error('Collection is not set');
@@ -76,10 +91,13 @@ class DB {
     }
     
   }
-  // readAll(collectionName) {
-  //   return instance.db.collection(collectionName).find().project({ _id: 0 }).toArray();
-  // }
 
+  /**
+   * Retrieves locations from the specified collection.
+   * @param {string} collectionName - The name of the collection to retrieve locations from.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the type and coordinates of the locations.
+   * @throws {Error} If the collection name is not defined.
+   */
   async getLocations(collectionName) {
     if (!collectionName) {
       throw new Error('Collection name not defined');
@@ -109,6 +127,12 @@ class DB {
   }
 
 
+  /**
+   * Finds a limited number of documents in the specified collection.
+   * @param {string} collectionName - The name of the collection to search in.
+   * @param {number} [limit=5] - The maximum number of documents to return.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of objects containing the found documents.
+   */
   findLimited(collectionName, limit = 5) {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();
   }
