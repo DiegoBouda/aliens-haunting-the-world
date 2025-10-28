@@ -1,5 +1,6 @@
 import express from 'express';
 import { db } from '../db/db.js';
+import { stat } from 'node:fs';
 const router = express.Router();
 
 const statesMap = {
@@ -44,6 +45,7 @@ router.get('/', async (req, res) => {
     const hauntedStats = await db.getHauntedStats(groupBy);
 
     const statsMap = {};
+    let statsArray = [];
     if (groupBy === 'state') {
       
       ufoStats.forEach(ufo => {
@@ -58,9 +60,36 @@ router.get('/', async (req, res) => {
         statsMap[area].haunted = haunted.hauntedCount;
       });
 
-      const statsArray = Object.values(statsMap).sort((a, b) => a.area.localeCompare(b.area));
-      res.json(statsArray);
+      statsArray = Object.values(statsMap).sort((a, b) => a.area.localeCompare(b.area));
     }
+
+    //Ignoring DC and Washington DC as they are not states but a district. Also took into account its data 
+    // which was minimal so decided to ignore it
+    statsArray = statsArray.filter(stat =>
+      stat.area.toLowerCase() !== 'dc' && stat.area.toLowerCase() !== 'washington dc'
+    );
+
+    //Also the merged data if we decide to keep washington dc
+    /*
+    const merged = {};
+
+    for (const stat of statsArray) {
+      let areaKey = stat.area.toLowerCase().replace(/\s+/g, '');
+      let areaName = stat.area;
+
+      if (areaKey === 'dc' || areaKey === 'washingtondc') {
+        areaKey = 'washingtondc';
+        areaName = 'Washington DC';
+      }
+
+      if (!merged[areaKey]) merged[areaKey] = { area: areaName, ufo: 0, haunted: 0 };
+
+      merged[areaKey].ufo += stat.ufo;
+      merged[areaKey].haunted += stat.haunted;
+    }
+    statsArray = Object.values(merged);
+    */
+    res.json(statsArray);
   } catch(error) {
     console.error('Error getting stats:', error);
     res.status(500).json({ error: 'Error getting stats' });
