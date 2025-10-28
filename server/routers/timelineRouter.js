@@ -1,6 +1,15 @@
 import express from 'express';
 const router = express.Router();
 
+/**
+ * GET /api/timeline
+ * Returns timeline data showing UFO and haunted event counts over time.
+ * @route GET /api/timeline
+ * @queryParam {string} [type] - Optional data type to filter.
+ * @queryParam {string} [startDate] - Optional start date for filtering.
+ * @queryParam {string} [endDate] - Optional end date for filtering.
+ * @returns {Array<Object>} 200 - Array of timeline statistics by date.
+ */
 router.get('/', (req, res) => {
   const { type, startDate, endDate } = req.query;
   console.log('Received query params:', { type, startDate, endDate });

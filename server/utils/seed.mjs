@@ -1,5 +1,3 @@
-/* eslint-disable dot-location */
-/* eslint-disable no-console */
 import { MongoClient } from 'mongodb';
 import * as fs from 'fs/promises';
 import dotenv from 'dotenv';
@@ -18,6 +16,12 @@ if (uri) {
   client = new MongoClient(uri);
 }
 
+/**
+ * Parse a line of a CSV file into an array of strings.
+ * This function handles quoted strings and escaped characters.
+ * @param {string} line - The line of the CSV file to parse.
+ * @returns {Array<string>} - An array of strings, where each string is a field in the CSV line.
+ */
 export function parseLine(line) {
   const result = [];
   let current = '';
@@ -42,6 +46,15 @@ export function parseLine(line) {
   return result;
 }
 
+/**
+ * Loads a CSV file and returns an array of objects, where each object
+ * corresponds to a line in the CSV file. The keys of the objects are the
+ * headers of the CSV file, and the values are the corresponding values in
+ * each line.
+ * @param {string} path - The path to the CSV file.
+ * @returns {Promise<Array<Object>>} - A promise that resolves to an array
+ *   of objects, where each object represents a line in the CSV file.
+ */
 export async function loadCSV(path) {
   const raw = await fs.readFile(path, 'utf-8');
   const lines = raw.trim().split(/\r?\n/);

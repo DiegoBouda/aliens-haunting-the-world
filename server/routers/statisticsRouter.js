@@ -34,6 +34,14 @@ router.get('/test', (req, res) => {
   res.json(sampleStats);
 });
 
+/**
+ * GET /api/statistics/regional
+ * Returns merged UFO and haunted location statistics grouped by a region (default: state).
+ * @route GET /api/statistics/regional
+ * @queryParam {string} [groupBy=state] - The field to group data by.
+ * @returns {Array<Object>} 200 - Array of region statistics with UFO and haunted counts.
+ * @throws {500} Error - If data aggregation fails.
+ */
 router.get('/', async (req, res) => {
   try{
     const groupBy = req.query.groupBy || 'state';

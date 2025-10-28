@@ -2,6 +2,12 @@ import express from 'express';
 import { db } from '../db/db.js';
 const router = express.Router();
 
+/**
+ * GET /api/locations
+ * Returns sample location data for debugging or placeholder client use.
+ * @route GET /api/locations
+ * @returns {Array<Object>} 200 - Sample locations with coordinates.
+ */
 router.get('/', (req, res) => {
   const { type, state, startDate, endDate } = req.query;
   // eslint-disable-next-line no-console
@@ -29,6 +35,13 @@ router.get('/', (req, res) => {
   res.json(sampleLocations);
 });
 
+/**
+ * GET /api/locations/ufo
+ * Returns coordinates for all UFO sightings.
+ * @route GET /api/locations/ufo
+ * @returns {Array<Object>} 200 - UFO location data.
+ * @throws {500} Error - If database fetch fails.
+ */
 router.get('/ufo', async (req, res) => {
   try {
     await db.connect(process.env.DB_NAME);
@@ -40,6 +53,13 @@ router.get('/ufo', async (req, res) => {
   }
 });
 
+/**
+ * GET /api/locations/haunted
+ * Returns coordinates for all haunted places.
+ * @route GET /api/locations/haunted
+ * @returns {Array<Object>} 200 - Haunted location data.
+ * @throws {500} Error - If database fetch fails.
+ */
 router.get('/haunted', async (req, res) => {
   try {
     await db.connect(process.env.DB_NAME);
