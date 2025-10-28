@@ -1,31 +1,14 @@
-/* eslint-disable no-unused-vars */
 /* eslint-env mocha */
 /* eslint-disable no-undef */
-import sinon from 'sinon';
-import { MongoClient } from 'mongodb';
 import { cleanHaunted, cleanUfo, loadCSV, parseLine } from '../utils/seed.mjs';
 import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';
-import * as fs from 'fs/promises';
-import path from 'path';
-import os from 'os';
 
 
 chai.use(chaiAsPromised);
 const expect = chai.expect;
 
 describe('Seeding code', () => {
-
-  let clientStub;
-  
-  before(() => {
-    clientStub = sinon.stub(MongoClient.prototype, 'connect').resolves();
-    sinon.stub(MongoClient.prototype, 'close').resolves();
-  });
-
-  after(() => {
-    sinon.restore();
-  });
 
   it('cleanHaunted filters and converts correctly', () => {
     const input = [
