@@ -69,6 +69,19 @@ export async function loadCSV(path) {
 }
 
 
+/**
+ * Filters and converts an array of haunted place records into a format
+ * suitable for sending to the client.
+ * Records are filtered to only include those with valid latitude and
+ * longitude, and which are located in the United States.
+ * The resulting objects have the following properties:
+ * - city: The city where the haunted place is located.
+ * - state: The state where the haunted place is located.
+ * - description: A description of the haunted place.
+ * - location: A GeoJSON Point object with the haunted place's coordinates.
+ * @param {Array<Object>} records - The array of haunted place records to filter and convert.
+ * @returns {Array<Object>} - The filtered and converted array of haunted place records.
+ */
 export function cleanHaunted(records) {
   return records
     .filter((r) => {
@@ -88,6 +101,22 @@ export function cleanHaunted(records) {
     }));
 }
 
+/**
+ * Filters and converts an array of UFO sighting records into a format
+ * suitable for sending to the client.
+ * Records are filtered to only include those with valid latitude and
+ * longitude, and which are located in the United States.
+ * The resulting objects have the following properties:
+ * - datetime: The date and time of the UFO sighting.
+ * - city: The city where the UFO sighting occurred.
+ * - state: The state where the UFO sighting occurred.
+ * - shape: The shape of the UFO.
+ * - duration: The duration of the UFO sighting in seconds.
+ * - comments: Any comments left by the witness.
+ * - location: A GeoJSON Point object with the UFO sighting's coordinates.
+ * @param {Array<Object>} records - The array of UFO sighting records to filter and convert.
+ * @returns {Array<Object>} - The filtered and converted array of UFO sighting records.
+ */
 export function cleanUfo(records) {
   return records
     .filter((r) => {
@@ -106,6 +135,15 @@ export function cleanUfo(records) {
     }));
 }
 
+/**
+ * Seeds the database with data from the haunted_places.csv and ufo_sightings.csv files.
+ * This function should only be called once, when the database is first set up.
+ * It deletes all existing records in the haunted and ufo collections, and then inserts
+ * the records from the CSV files into the collections.
+ * The function logs the number of records inserted into each collection.
+ * @throws {Error} - If there is an error connecting to the database, or if there is an error
+ * inserting the records into the collections.
+ */
 export async function seed() {
   if (!client) {
     console.log('No database URI configured, skipping seed');
