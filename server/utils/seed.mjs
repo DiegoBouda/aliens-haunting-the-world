@@ -18,7 +18,7 @@ if (uri) {
   client = new MongoClient(uri);
 }
 
-function parseLine(line) {
+export function parseLine(line) {
   const result = [];
   let current = '';
   let inQuotes = false;

@@ -1,17 +1,21 @@
+/* eslint-disable no-unused-vars */
 /* eslint-env mocha */
 /* eslint-disable no-undef */
 import sinon from 'sinon';
 import { MongoClient } from 'mongodb';
-import { cleanHaunted, cleanUfo } from '../utils/seed.mjs';
+import { cleanHaunted, cleanUfo, loadCSV, parseLine } from '../utils/seed.mjs';
 import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';
+import * as fs from 'fs/promises';
+import path from 'path';
+import os from 'os';
+
 
 chai.use(chaiAsPromised);
 const expect = chai.expect;
 
 describe('Seeding code', () => {
 
-  // eslint-disable-next-line no-unused-vars
   let clientStub;
   
   before(() => {
@@ -45,5 +49,30 @@ describe('Seeding code', () => {
     const result = cleanUfo(input);
     expect(result).to.have.lengthOf(1);
     expect(result[0].location.coordinates).to.deep.equal([-118, 34]);
+  });
+
+
+  it('should parse CSV correctly', async () => {
+    const csvFileContent = `name,age,city
+  John,25,New York
+  Jane,30,Los Angeles
+  `;
+
+    const tmpFilePath = path.join(os.tmpdir(), 'test.csv');
+    await fs.writeFile(tmpFilePath, csvFileContent);
+
+    const result = await loadCSV(tmpFilePath);
+    expect(result).to.deep.equal([
+      { name: 'John', age: '25', city: 'New York' },
+      { name: 'Jane', age: '30', city: 'Los Angeles' }
+    ]);
+
+    await fs.unlink(tmpFilePath);
+  });
+
+  it('parses a simple CSV line correctly', () => {
+    const line = 'John,25,New York';
+    const result = parseLine(line);
+    expect(result).to.deep.equal(['John', '25', 'New York']);
   });
 });
