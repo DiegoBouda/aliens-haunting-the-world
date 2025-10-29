@@ -44,13 +44,34 @@ npm run dev
 
 ### Just the server
 
-> Fill this in 
+cd server
+npm run dev
 
 ### Client and Server
 
-> Fill this in 
+node api.mjs
 
 
+### Env setup before running the app
 
-## Haunted dataset:
-https://www.kaggle.com/datasets/sujaykapadnis/haunted-places
+```
+ATLAS_URI_DEV="enter_uri_here"
+DB_NAME=proj
+UFO_COLLECTION=ufo
+HAUNTED_COLLECTION=haunted
+```
+
+### Fastest way to run the app
+
+```
+cd server
+npm install dotenv
+```
+
+#### Go back to root
+
+```
+cd ../
+npm start
+```
+
