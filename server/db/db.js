@@ -34,6 +34,10 @@ class DB {
     instance.db = await instance.mongoClient.db(dbName);
     // Send a ping to confirm a successful connection
     await instance.mongoClient.db(dbName).command({ ping: 1 });
+
+    await instance.db.collection('haunted_places').createIndex({ location: '2dsphere' });
+    await instance.db.collection('ufo_sightings').createIndex({ location: '2dsphere' });
+
     console.log('Successfully connected to MongoDB database ' + dbName);
   }
   //set the collection desired
@@ -142,6 +146,46 @@ class DB {
    */
   findLimited(collectionName, limit = 5) {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();
+  }
+
+  async getCorrelation(collectionA, collectionB, radiusInMeters) {
+    /**
+     * use code from https://groups.google.com/g/mongodb-user/c/C_5oyvcbHlM
+     * to perform geospatial correlation
+     */
+
+    const radiusInRadians = radiusInMeters / 6378137; 
+
+    return await instance.db.collection(collectionA).aggregate([
+      {
+        $lookup: {
+          from: collectionB,
+          let: { loc: '$location' },
+          pipeline: [
+            {
+              $match: {
+                location: {
+                  $geoWithin: {
+                    $centerSphere: ['$$loc.coordinates', radiusInRadians]
+                  }
+                }
+              }
+            },
+            { $count: 'count' }
+          ],
+          as: 'nearbyLocations'
+        }
+      },
+      {
+        $project: {
+          title: { $ifNull: ['$description', '$datetime'] },
+          city: 1,
+          state: 1,
+          nearbyCount: { $ifNull: [{ $arrayElemAt: ['$nearbyLocations.count', 0] }, 0] }
+
+        }
+      }
+    ]).toArray();
   }
 }
 
