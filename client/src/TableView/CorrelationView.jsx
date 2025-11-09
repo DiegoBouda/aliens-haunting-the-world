@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import CollectionSelector from './CollectionSelector';
-import BasePointSearchBar from './SearchBar';
+import SearchBar from './SearchBar';
 import RadiusSlider from './RadiusSlider';
 import CorrelationTable from './CorrelationTable';
 
@@ -11,27 +11,34 @@ export default function CorrelationView() {
   const [radius, setRadius] = useState(50);
   const [nearbyMatches, setNearbyMatches] = useState([]);
 
-  useEffect(() => {
-    if (!selectedBasePoint || !radius) return;
+  const fetchNearby = async (point, radiusValue) => {
+    try {
+      const [lng, lat] = point.location.coordinates;
+      const res = await fetch(
+        `/api/correlation/nearby?baseCollection=${baseCollection}` +
+        `&targetCollection=${targetCollection}` +
+        `&lng=${lng}&lat=${lat}&radius=${radiusValue}`
+      );
+      const data = await res.json();
+      setNearbyMatches(data.data);
+    } catch (err) {
+      console.error('Error fetching nearby locations:', err);
+    }
+  };
 
-    const fetchNearby = async () => {
-      try {
-        const res = await fetch(
-          `/api/correlation/nearby?baseCollection=${baseCollection}` +
-          `&targetCollection=${targetCollection}` +
-          `&lng=${selectedBasePoint.location[0]}` +
-          `&lat=${selectedBasePoint.location[1]}` +
-          `&radius=${radius}`
-        );
-        const data = await res.json();
-        setNearbyMatches(data.data);
-      } catch (err) {
-        console.error('Error fetching nearby locations:', err);
-      }
-    };
+  const handleRadiusChange = (newRadius) => {
+    setRadius(newRadius);
+    if (selectedBasePoint?.location) {
+      fetchNearby(selectedBasePoint, newRadius);
+    }
+  };
 
-    fetchNearby();
-  }, [selectedBasePoint, radius, baseCollection, targetCollection]);
+  const handleSelectPoint = (point) => {
+    setSelectedBasePoint(point);
+    if (point?.location) {
+      fetchNearby(point, radius);
+    }
+  };
 
   return (
     <div>
@@ -40,8 +47,8 @@ export default function CorrelationView() {
       <CollectionSelector label="Base Collection:" onChange={setBaseCollection} />
       <CollectionSelector label="Target Collection:" onChange={setTargetCollection} />
 
-      <BasePointSearchBar collection={baseCollection} onSelect={setSelectedBasePoint} />
-      <RadiusSlider onChange={setRadius} />
+      <SearchBar collection={baseCollection} onSelect={handleSelectPoint} />
+      <RadiusSlider onChange={handleRadiusChange} />
 
       <CorrelationTable matches={nearbyMatches} />
     </div>

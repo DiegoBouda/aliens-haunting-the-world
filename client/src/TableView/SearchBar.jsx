@@ -1,15 +1,17 @@
 import { useState } from 'react';
 
 export default function SearchBar({ collection, onSelect }) {
-  const [search, setSearch] = useState('');      
-  const [options, setOptions] = useState([]);    
-  const [selected, setSelected] = useState(null); 
+  const [search, setSearch] = useState('');
+  const [options, setOptions] = useState([]);
+  const [selected, setSelected] = useState('');
 
   const handleSearch = async () => {
     if (search.length < 2) return;
 
     try {
-      const res = await fetch(`/api/correlation?collection=${collection}&search=${search}`);
+      const res = await fetch(
+        `/api/correlation?collection=${collection}&search=${encodeURIComponent(search)}`
+      );
       const data = await res.json();
       setOptions(data);
     } catch (err) {
@@ -17,30 +19,38 @@ export default function SearchBar({ collection, onSelect }) {
     }
   };
 
-  const handleSelect = (opt) => {
-    setSelected(opt);
-    onSelect(opt); 
+  const handleSelectChange = (e) => {
+    const selectedCity = e.target.value;
+    setSelected(selectedCity);
+    const chosen = options.find(opt => `${opt.city}, ${opt.state}` === selectedCity);
+    if (chosen) onSelect(chosen);
   };
 
   return (
-    <div>
+    <div style={{ marginBottom: '20px' }}>
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder={`Search ${collection}`}
       />
       <button onClick={handleSearch}>Search</button>
-      <ul>
-        {options.map((opt) => 
-          <li
-            key={opt.city + opt.state}
-            onClick={() => handleSelect(opt)}
-            style={{ fontWeight: selected === opt ? 'bold' : 'normal' }}
-          >
-            {opt.city}, {opt.state}
-          </li>
-        )}
-      </ul>
+
+      {options.length > 0 && 
+        <div style={{ marginTop: '10px' }}>
+          <label style={{ marginRight: '5px' }}>Select Result: </label>
+          <select value={selected} onChange={handleSelectChange}>
+            <option value="">Select</option>
+            {options.map((opt, i) => 
+              <option
+                key={opt._id || `${opt.city}-${opt.state}-${i}`}
+                value={`${opt.city}, ${opt.state}`}
+              >
+                {opt.city}, {opt.state}
+              </option>
+            )}
+          </select>
+        </div>
+      }
     </div>
   );
 }
