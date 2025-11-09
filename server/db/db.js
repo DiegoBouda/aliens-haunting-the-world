@@ -148,23 +148,10 @@ class DB {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();
   }
 
-  async findNearbyLocations(baseCollection, targetCollection, coordinates, radiusInMeters) {
-    if (!baseCollection || !targetCollection) {
-      throw new Error('Both collection names must be defined');
-    }
-    
-    if (!Array.isArray(coordinates) || coordinates.length !== 2) {
-      throw new Error('Coordinates must be an array of [longitude, latitude]');
-    }
-    
-    if (!radiusInMeters || radiusInMeters <= 0) {
-      throw new Error('Radius must be a positive number');
-    }
-
+  async findNearbyLocations(targetCollection, coordinates, radiusInMeters) {
     await this.setCollection(targetCollection);
-
+    
     const isUFO = targetCollection === 'ufo';
-
     const projection = isUFO
       ? { _id: 0, city: 1, state: 1, distance: 1, datetime: 1, shape: 1 }
       : { _id: 0, city: 1, state: 1, distance: 1 };
@@ -177,27 +164,53 @@ class DB {
          * query-by-location-when-radius-is-declared-in-queried-documents/113462
          */
         $geoNear: {
-          near: {
-            type: 'Point',
-            coordinates: coordinates
-          },
+          near: { type: 'Point', coordinates },
           distanceField: 'distance',
           maxDistance: radiusInMeters,
           spherical: true
         }
       },
-      {
-        $match: {
-          distance: { $gt: 1 } 
-        }
-      },
-      {
-        $project: projection
-      },
-      {
-        $sort: { distance: 1 }
-      }
+      { $match: { distance: { $gt: 1 } } },
+      { $project: projection },
+      { $sort: { distance: 1 } }
     ]).toArray();
+  }
+
+  async getCorrelationData(baseCollection, targetCollection, radiusInMeters, limit = 100) {
+    const baseLocations = await instance.db.collection(baseCollection).find(
+      { 'location.coordinates': { $exists: true, $type: 'array' } }).limit(limit).toArray();
+
+    const countPromises = baseLocations.map(async baseLocation => {
+      const nearbyDocs = await instance.db.collection(targetCollection).aggregate([
+        {
+          /**
+           * code used to get nearby locations 
+           * https://www.mongodb.com/community/forums/t/
+           * query-by-location-when-radius-is-declared-in-queried-documents/113462
+           */
+          $geoNear: {
+            near: baseLocation.location,
+            distanceField: 'distance',
+            maxDistance: radiusInMeters,
+            spherical: true
+          }
+        },
+        { $match: { distance: { $gt: 1 } } },
+        { $count: 'total' }
+      ]).toArray();
+      
+      return nearbyDocs.length > 0 ? nearbyDocs[0].total : 0;
+    });
+
+    const nearbyCounts = await Promise.all(countPromises);
+
+    return baseLocations.map((baseLocation, index) => ({
+      _id: baseLocation._id,
+      city: baseLocation.city,
+      state: baseLocation.state,
+      location: baseLocation.location,
+      nearbyCount: nearbyCounts[index]
+    })).sort((a, b) => b.nearbyCount - a.nearbyCount);
   }
 }
 
