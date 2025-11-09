@@ -30,14 +30,6 @@ export default function CorrelationView() {
     }
   };
 
-  const handleSelectPoint = (point) => {
-    setSelectedBasePoint(point);
-  };
-
-  const handleRadiusChange = (newRadius) => {
-    setRadius(newRadius);
-  };
-
   return (
     <div>
       <h2>Correlation Explorer</h2>
@@ -45,8 +37,8 @@ export default function CorrelationView() {
       <CollectionSelector label="Base Collection:" onChange={setBaseCollection} />
       <CollectionSelector label="Target Collection:" onChange={setTargetCollection} />
 
-      <SearchBar collection={baseCollection} onSelect={handleSelectPoint} />
-      <RadiusSlider value={radius} onChange={handleRadiusChange} />
+      <SearchBar collection={baseCollection} onSelect={setSelectedBasePoint} />
+      <RadiusSlider value={radius} onChange={setRadius} />
 
       <button onClick={fetchNearby} disabled={!selectedBasePoint}>
         Find Nearby Matches
