@@ -35,8 +35,8 @@ class DB {
     // Send a ping to confirm a successful connection
     await instance.mongoClient.db(dbName).command({ ping: 1 });
 
-    await instance.db.collection('haunted_places').createIndex({ location: '2dsphere' });
-    await instance.db.collection('ufo_sightings').createIndex({ location: '2dsphere' });
+    await instance.db.collection('haunted').createIndex({ location: '2dsphere' });
+    await instance.db.collection('ufo').createIndex({ location: '2dsphere' });
 
     console.log('Successfully connected to MongoDB database ' + dbName);
   }
@@ -148,42 +148,54 @@ class DB {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();
   }
 
-  async getCorrelation(collectionA, collectionB, radiusInMeters) {
-    /**
-     * use code from https://groups.google.com/g/mongodb-user/c/C_5oyvcbHlM
-     * to perform geospatial correlation
-     */
+  async findNearbyLocations(baseCollection, targetCollection, coordinates, radiusInMeters) {
+    if (!baseCollection || !targetCollection) {
+      throw new Error('Both collection names must be defined');
+    }
+    
+    if (!Array.isArray(coordinates) || coordinates.length !== 2) {
+      throw new Error('Coordinates must be an array of [longitude, latitude]');
+    }
+    
+    if (!radiusInMeters || radiusInMeters <= 0) {
+      throw new Error('Radius must be a positive number');
+    }
 
-    const radiusInRadians = radiusInMeters / 6378137; 
+    await this.setCollection(targetCollection);
 
-    return await instance.db.collection(collectionA).aggregate([
+    const isUFO = targetCollection === 'ufo';
+
+    const projection = isUFO
+      ? { _id: 0, city: 1, state: 1, distance: 1, datetime: 1, shape: 1 }
+      : { _id: 0, city: 1, state: 1, distance: 1 };
+    
+    return instance.collection.aggregate([
       {
-        $lookup: {
-          from: collectionB,
-          let: { loc: '$location' },
-          pipeline: [
-            {
-              $match: {
-                location: {
-                  $geoWithin: {
-                    $centerSphere: ['$$loc.coordinates', radiusInRadians]
-                  }
-                }
-              }
-            },
-            { $count: 'count' }
-          ],
-          as: 'nearbyLocations'
+        /**
+         * code used to get nearby locations 
+         * https://www.mongodb.com/community/forums/t/
+         * query-by-location-when-radius-is-declared-in-queried-documents/113462
+         */
+        $geoNear: {
+          near: {
+            type: 'Point',
+            coordinates: coordinates
+          },
+          distanceField: 'distance',
+          maxDistance: radiusInMeters,
+          spherical: true
         }
       },
       {
-        $project: {
-          title: { $ifNull: ['$description', '$datetime'] },
-          city: 1,
-          state: 1,
-          nearbyCount: { $ifNull: [{ $arrayElemAt: ['$nearbyLocations.count', 0] }, 0] }
-
+        $match: {
+          distance: { $gt: 1 } 
         }
+      },
+      {
+        $project: projection
+      },
+      {
+        $sort: { distance: 1 }
       }
     ]).toArray();
   }
