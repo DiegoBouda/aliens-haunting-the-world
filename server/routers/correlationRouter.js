@@ -15,13 +15,6 @@ function validateCollections(base, target) {
   return null;
 }
 
-function validateRadius(radius) {
-  if (!radius || isNaN(radius) || radius <= 0) {
-    return { error: 'Radius must be a positive number (in kilometers)' };
-  }
-  return null;
-}
-
 router.get('/nearby', async (req, res) => {
   try {
     const { baseCollection, targetCollection, lng, lat, radius } = req.query;
@@ -33,8 +26,9 @@ router.get('/nearby', async (req, res) => {
       return res.status(400).json({ error: 'Valid longitude and latitude required'});
     }
 
-    const radiusError = validateRadius(radius);
-    if (radiusError) return res.status(400).json(radiusError);
+    if (!radius || isNaN(radius) || radius <= 0) {
+      return { error: 'Radius must be a positive number (in kilometers)' };
+    }
 
     const coordinates = [parseFloat(lng), parseFloat(lat)];
     const radiusInMeters = parseFloat(radius) * 1000;
@@ -92,7 +86,7 @@ router.get('/', async (req, res) => {
       limitNum
     );
 
-    res.json({ data: locations });
+    res.json(locations);
 
   } catch (error) {
     console.error('Error searching locations:', error);
