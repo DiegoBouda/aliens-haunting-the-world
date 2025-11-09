@@ -1,10 +1,11 @@
 import  { useState } from 'react';
 
-export default function RadiusSlider({ min = 10, max = 100 }) {
+export default function RadiusSlider({onChange, min = 10, max = 100 }) {
   const [radius, setRadius] = useState(50);
 
   const handleChange = (e) => {
     setRadius(Number(e.target.value));
+    onChange(Number(e.target.value));
   };
 
   return (
