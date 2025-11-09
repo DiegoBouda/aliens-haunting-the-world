@@ -28,6 +28,6 @@ app.use('/api/ufo', ufoRouter);
 app.use('/api/locations', locationsRouter);
 app.use('/api/statistics/regional', statisticsRouter);
 app.use('/api/timeline', timelineRouter);
-app.use('/api/correlations', correlationRouter);
+app.use('/api/correlation', correlationRouter);
 
 export default app;
