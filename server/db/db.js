@@ -154,7 +154,7 @@ class DB {
     const isUFO = targetCollection === 'ufo';
     const projection = isUFO
       ? { _id: 0, city: 1, state: 1, distance: 1, datetime: 1, shape: 1 }
-      : { _id: 0, city: 1, state: 1, distance: 1 };
+      : { _id: 0, city: 1, state: 1, distance: 1, description: 1};
     
     return instance.collection.aggregate([
       {

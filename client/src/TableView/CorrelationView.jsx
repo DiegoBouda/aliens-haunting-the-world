@@ -6,38 +6,36 @@ import CorrelationTable from './CorrelationTable';
 
 export default function CorrelationView() {
   const [baseCollection, setBaseCollection] = useState('haunted');
-  const [targetCollection, setTargetCollection] = useState('ufo');
+  const [targetCollection, setTargetCollection] = useState('haunted');
   const [selectedBasePoint, setSelectedBasePoint] = useState(null);
   const [radius, setRadius] = useState(50);
   const [nearbyMatches, setNearbyMatches] = useState([]);
+  const [displayCollection, setDisplayCollection] = useState('haunted'); 
 
-  const fetchNearby = async (point, radiusValue) => {
+  const fetchNearby = async () => {
+    if (!selectedBasePoint?.location) return;
+
     try {
-      const [lng, lat] = point.location.coordinates;
+      const [lng, lat] = selectedBasePoint.location.coordinates;
       const res = await fetch(
         `/api/correlation/nearby?baseCollection=${baseCollection}` +
         `&targetCollection=${targetCollection}` +
-        `&lng=${lng}&lat=${lat}&radius=${radiusValue}`
+        `&lng=${lng}&lat=${lat}&radius=${radius}`
       );
       const data = await res.json();
       setNearbyMatches(data.data);
+      setDisplayCollection(targetCollection);
     } catch (err) {
       console.error('Error fetching nearby locations:', err);
     }
   };
 
-  const handleRadiusChange = (newRadius) => {
-    setRadius(newRadius);
-    if (selectedBasePoint?.location) {
-      fetchNearby(selectedBasePoint, newRadius);
-    }
-  };
-
   const handleSelectPoint = (point) => {
     setSelectedBasePoint(point);
-    if (point?.location) {
-      fetchNearby(point, radius);
-    }
+  };
+
+  const handleRadiusChange = (newRadius) => {
+    setRadius(newRadius);
   };
 
   return (
@@ -48,9 +46,13 @@ export default function CorrelationView() {
       <CollectionSelector label="Target Collection:" onChange={setTargetCollection} />
 
       <SearchBar collection={baseCollection} onSelect={handleSelectPoint} />
-      <RadiusSlider onChange={handleRadiusChange} />
+      <RadiusSlider value={radius} onChange={handleRadiusChange} />
 
-      <CorrelationTable matches={nearbyMatches} />
+      <button onClick={fetchNearby} disabled={!selectedBasePoint}>
+        Find Nearby Matches
+      </button>
+
+      <CorrelationTable matches={nearbyMatches} collection={displayCollection}/>
     </div>
   );
 }

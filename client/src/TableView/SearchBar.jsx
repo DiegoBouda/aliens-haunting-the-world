@@ -1,9 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function SearchBar({ collection, onSelect }) {
   const [search, setSearch] = useState('');
   const [options, setOptions] = useState([]);
   const [selected, setSelected] = useState('');
+
+  useEffect(() => {
+    setSearch('');
+    setOptions([]);
+    setSelected('');
+  }, [collection]);
 
   const handleSearch = async () => {
     if (search.length < 2) return;
@@ -31,7 +37,7 @@ export default function SearchBar({ collection, onSelect }) {
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder={`Search ${collection}`}
+        placeholder={`Search`}
       />
       <button onClick={handleSearch}>Search</button>
 
@@ -45,7 +51,8 @@ export default function SearchBar({ collection, onSelect }) {
                 key={opt._id || `${opt.city}-${opt.state}-${i}`}
                 value={`${opt.city}, ${opt.state}`}
               >
-                {opt.city}, {opt.state}
+                {opt.city}, {opt.state}, ({opt.location.coordinates[1].toFixed(3)},
+                {opt.location.coordinates[0].toFixed(3)})
               </option>
             )}
           </select>

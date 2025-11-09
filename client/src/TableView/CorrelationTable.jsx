@@ -1,4 +1,4 @@
-export default function CorrelationTable({ matches }) {
+export default function CorrelationTable({ matches, collection }) {
   if (!matches || matches.length === 0) {
     return <p>No nearby matches found.</p>;
   }
@@ -7,14 +7,22 @@ export default function CorrelationTable({ matches }) {
     <table>
       <thead>
         <tr>
-          <th>Location</th>
+          <th>City</th>
+          <th>State</th>
+          {collection === 'ufo' && <th>Shape</th>}
+          {collection === 'ufo' && <th>Datetime</th>}
+          {collection === 'haunted' && <th>Description</th>}
           <th>Distance</th>
         </tr>
       </thead>
       <tbody>
         {matches.map((m, i) => 
           <tr key={i}>
-            <td>{m.city}, {m.state}</td>
+            <td>{m.city}</td>
+            <td>{m.state}</td>
+            {collection === 'ufo' && <td>{m.shape}</td>}
+            {collection === 'ufo' && <td>{m.datetime}</td>}
+            {collection === 'haunted' && <td>{m.description}</td>}
             <td>{m.distance}</td>
           </tr>
         )}
