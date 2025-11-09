@@ -9,7 +9,7 @@ export default function SearchBar({ collection, onSelect }) {
     if (search.length < 2) return;
 
     try {
-      const res = await fetch(`/api/search?collection=${collection}&search=${search}`);
+      const res = await fetch(`/api/correlation?collection=${collection}&search=${search}`);
       const data = await res.json();
       setOptions(data);
     } catch (err) {
