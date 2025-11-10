@@ -37,7 +37,7 @@ export default function SearchBar({ collection, onSelect }) {
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder={`Search`}
+        placeholder={`Search ${collection}...`}
       />
       <button onClick={handleSearch}>Search</button>
 

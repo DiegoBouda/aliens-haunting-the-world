@@ -23,7 +23,7 @@ export default function CorrelationView() {
         `&lng=${lng}&lat=${lat}&radius=${radius}`
       );
       const data = await res.json();
-      setNearbyMatches(data.data);
+      setNearbyMatches(data);
       setDisplayCollection(targetCollection);
     } catch (err) {
       console.error('Error fetching nearby locations:', err);
