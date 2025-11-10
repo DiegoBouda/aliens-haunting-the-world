@@ -19,6 +19,8 @@
   },
   "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamdiegoritikroman/520-project-tsoi-bouda-daswani#readme",
   "dependencies": {
+    "chart.js": "^4.5.1",
+    "react-chartjs-2": "^5.3.1",
     "react-router-dom": "^7.9.5"
   }
 }
