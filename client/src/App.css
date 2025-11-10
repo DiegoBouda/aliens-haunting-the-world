@@ -40,3 +40,226 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Custom Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Navbar Styles */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  z-index: 50;
+  border-bottom: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  list-style: none;
+}
+
+.nav-button {
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(34, 197, 94, 0.5);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.nav-button:hover {
+  background-color: rgba(34, 197, 94, 0.2);
+  border-color: rgb(34, 197, 94);
+}
+
+.nav-button.active {
+  background-color: rgb(34, 197, 94);
+  border-color: rgb(34, 197, 94);
+  color: black;
+  font-weight: bold;
+}
+
+/* Home Page Styles */
+.home-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.overlay {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.home-title {
+  font-size: 3.75rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.home-subtitle {
+  font-size: 1.25rem;
+  color: rgb(134, 239, 172);
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* View Pages Styles */
+.view-container {
+  min-height: 100vh;
+  padding-top: 5rem;
+  padding-left: 0;
+  padding-right: 0;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-container.dark-gradient {
+  background: linear-gradient(to bottom, #000000, #1f2937);
+}
+
+.view-container.gray-gradient {
+  background: linear-gradient(to bottom, #1f2937, #000000);
+}
+
+.view-content {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 2rem;
+}
+
+.view-title {
+  font-size: 2.25rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: rgb(74, 222, 128);
+  text-align: center;
+}
+
+.content-section {
+  width: 100%;
+}
+
+.content-card {
+  background-color: rgba(31, 41, 55, 0.5);
+  padding: 3rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.content-card h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.content-card p {
+  color: rgb(209, 213, 219);
+  line-height: 1.75;
+  text-align: center;
+}
+
+/* About Page Styles */
+.about-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #1f2937, #000000);
+  padding-top: 5rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  color: white;
+}
+
+.about-content {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.about-title {
+  font-size: 2.25rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: rgb(74, 222, 128);
+}
+
+.about-card {
+  background-color: rgba(31, 41, 55, 0.5);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.about-card p {
+  color: rgb(209, 213, 219);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
