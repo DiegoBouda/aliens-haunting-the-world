@@ -305,15 +305,15 @@ body {
 
 /* Chart container */
 .chart-container {
-  width: 100%;
+  width: 100vw;
   height: 80vh;
-  max-width: 100%;
+  max-width: none;
   background-color: #fff;
-  padding: 2rem;
-  box-sizing: border-box;
+  padding: 40px 60px;
   border-radius: 10px;
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
 }
+
 .chart-container h2 {
   text-align: center;
   font-size: 20px;
