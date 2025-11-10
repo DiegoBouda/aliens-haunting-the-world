@@ -1,5 +1,4 @@
-import React from 'react';
-import timelapse from "../assets/vecteezy_the-milky-way-over-the-ocean-time-lapse_33287003.mp4";
+import timelapse from '../assets/vecteezy_the-milky-way-over-the-ocean-time-lapse_33287003.mp4';
 export default function Home() {
   return (
     <div className="home-container">
@@ -11,7 +10,8 @@ export default function Home() {
         type="video/mp4"
       >
         <source src={timelapse} type="video/mp4" />
-        {/* <a href="https://www.vecteezy.com/free-videos/timelapses">Timelapses Stock Videos by Vecteezy</a> */}
+        {/* <a href="https://www.vecteezy.com/free-videos/timelapses">
+        Timelapses Stock Videos by Vecteezy</a> */}
       </video>
       
       <div className="overlay">

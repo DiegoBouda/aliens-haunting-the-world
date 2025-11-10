@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function View2() {
   return (
     <div className="view-container gray-gradient">

@@ -1,4 +1,3 @@
-import React from 'react';
 export default function About() {
   return (
     <div className="about-container">
@@ -14,7 +13,7 @@ export default function About() {
             the evidence that suggests we may not be alone in the universe.
           </p>
           <p>
-            Whether you're a skeptic or a believer, the data speaks for itself. The truth
+            Whether you are a skeptic or a believer, the data speaks for itself. The truth
             is out there, waiting to be discovered.
           </p>
         </div>
