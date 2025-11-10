@@ -12,3 +12,8 @@ export default function View2() {
     </div>
   );
 }
+
+
+//Resources:
+//https://blog.logrocket.com/using-chart-js-react/#installing-chart-js-react-project
+
