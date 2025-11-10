@@ -12,22 +12,35 @@ export default function MapView() {
   useEffect(() => {
     async function init() {
       const cachedTimeline = localStorage.getItem('timeline');
-      const cachedHaunted = localStorage.getItem('haunted');
-
-      if (cachedTimeline) setTimeline(JSON.parse(cachedTimeline));
-      else {
+      if (cachedTimeline) {
+        setTimeline(JSON.parse(cachedTimeline));
+      } else {
         const res = await fetch('/api/timeline/timeRange');
         const data = await res.json();
         setTimeline(data);
-        localStorage.setItem('timeline', JSON.stringify(data));
+        try {
+          localStorage.setItem('timeline', JSON.stringify(data));
+        } catch (e) {
+          console.warn('Failed to cache timeline:', e);
+        }
       }
 
-      if (cachedHaunted) setHauntedData(JSON.parse(cachedHaunted));
-      else {
-        const res = await fetch('/api/haunted');
+      const cachedHaunted = localStorage.getItem('haunted');
+      if (cachedHaunted) {
+        setHauntedData(JSON.parse(cachedHaunted));
+      } else {
+        const res = await fetch('/api/haunted/bare-info');
         const data = await res.json();
-        setHauntedData(data);
-        localStorage.setItem('haunted', JSON.stringify(data));
+
+        const coordinatesOnly = data.map(item => item.location.coordinates);
+
+        setHauntedData(coordinatesOnly);
+
+        try {
+          localStorage.setItem('haunted', JSON.stringify(coordinatesOnly));
+        } catch (e) {
+          console.warn('Failed to cache haunted coordinates:', e);
+        }
       }
     }
     init();

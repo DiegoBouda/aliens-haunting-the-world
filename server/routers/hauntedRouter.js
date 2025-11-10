@@ -38,4 +38,17 @@ router.get('/client_stub', async (req, res) => {
   }
 });
 
+
+router.get('/bare-info', async (req, res) => {
+  try {
+    const haunted = await db.readAll(process.env.HAUNTED_COLLECTION, {
+      projection: { 'location.coordinates': 1, _id: 0 } 
+    });
+    res.json(haunted);
+  } catch (err) {
+    res.status(500).json({ error: 'Error getting Haunted Places: ' + err });
+  }
+});
+
+
 export default router;
