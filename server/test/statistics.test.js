@@ -11,7 +11,6 @@ let stubGetHauntedStats;
 
 describe('GET /api/statistics/regional', () => {
   beforeEach(() => {
-    sinon.stub(db, 'connect').resolves();
     sinon.stub(db, 'setCollection').resolves();
     stubGetUFOStats = sinon.stub(db, 'getUfoStats');
     stubGetHauntedStats = sinon.stub(db, 'getHauntedStats');

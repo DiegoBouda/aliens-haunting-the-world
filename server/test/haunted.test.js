@@ -11,7 +11,6 @@ let stubFindLimited;
 
 describe('Haunted Router', () => {
   before(() => {
-    sinon.stub(db, 'connect').resolves();
   
     stubReadAll = sinon.stub(db, 'readAll');
     stubFindLimited = sinon.stub(db, 'findLimited');

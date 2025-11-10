@@ -44,7 +44,6 @@ router.get('/', (req, res) => {
  */
 router.get('/ufo', async (req, res) => {
   try {
-    await db.connect(process.env.DB_NAME);
     const locations = await db.getLocations(process.env.UFO_COLLECTION);
     res.json(locations);
   } catch (err) {
@@ -62,7 +61,6 @@ router.get('/ufo', async (req, res) => {
  */
 router.get('/haunted', async (req, res) => {
   try {
-    await db.connect(process.env.DB_NAME);
     const locations = await db.getLocations(process.env.HAUNTED_COLLECTION);
     res.json(locations);
   } catch (err) {

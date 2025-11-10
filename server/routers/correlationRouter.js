@@ -10,7 +10,7 @@ router.get('/nearby', async (req, res) => {
     const { targetCollection, lng, lat, radius } = req.query;
 
     if (!validCollections.includes(targetCollection)) {
-      return { error: 'Invalid collection. Must be "haunted" or "ufo"' };
+      return res.status(400).json({ error: 'Invalid collection. Must be "haunted" or "ufo"' });
     }
 
     if (!lng || !lat || isNaN(lng) || isNaN(lat)) {
@@ -18,7 +18,7 @@ router.get('/nearby', async (req, res) => {
     }
 
     if (!radius || isNaN(radius) || radius <= 0) {
-      return { error: 'Radius must be a positive number (in kilometers)' };
+      return res.status(400).json({ error: 'Radius must be a positive number (in kilometers)' });
     }
 
     const coordinates = [parseFloat(lng), parseFloat(lat)];
