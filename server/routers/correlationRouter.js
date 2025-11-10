@@ -5,22 +5,13 @@ const router = express.Router();
 
 const validCollections = ['haunted', 'ufo'];
 
-function validateCollections(base, target) {
-  if (!validCollections.includes(base)) {
-    return { error: 'Invalid baseCollection. Must be "haunted" or "ufo"' };
-  }
-  if (!validCollections.includes(target)) {
-    return { error: 'Invalid targetCollection. Must be "haunted" or "ufo"' };
-  }
-  return null;
-}
-
 router.get('/nearby', async (req, res) => {
   try {
-    const { baseCollection, targetCollection, lng, lat, radius } = req.query;
+    const { targetCollection, lng, lat, radius } = req.query;
 
-    const collectionError = validateCollections(baseCollection, targetCollection);
-    if (collectionError) return res.status(400).json(collectionError);
+    if (!validCollections.includes(targetCollection)) {
+      return { error: 'Invalid collection. Must be "haunted" or "ufo"' };
+    }
 
     if (!lng || !lat || isNaN(lng) || isNaN(lat)) {
       return res.status(400).json({ error: 'Valid longitude and latitude required'});
@@ -44,13 +35,7 @@ router.get('/nearby', async (req, res) => {
       distance: `${(loc.distance / 1000).toFixed(1)} km`
     }));
 
-    res.json({
-      baseCollection,
-      targetCollection,
-      radiusKm: parseFloat(radius),
-      nearbyCount: formattedData.length,
-      data: formattedData
-    });
+    res.json(formattedData);
 
   } catch (error) {
     console.error('Error fetching nearby locations:', error);
