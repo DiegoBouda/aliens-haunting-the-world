@@ -33,16 +33,17 @@ export default function SearchBar({ collection, onSelect }) {
   };
 
   return (
-    <div style={{ marginBottom: '20px' }}>
-      <input
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder={`Search ${collection}...`}
-      />
-      <button onClick={handleSearch}>Search</button>
-
+    <div className="search-container">
+      <div className="search-input-group">
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder={`Search ${collection}...`}
+        />
+        <button className="search-button" onClick={handleSearch}>Search</button>
+      </div>
       {options.length > 0 && 
-        <div style={{ marginTop: '10px' }}>
+        <div className="search-results">
           <label style={{ marginRight: '5px' }}>Select Result: </label>
           <select value={selected} onChange={handleSelectChange}>
             <option value="">Select</option>

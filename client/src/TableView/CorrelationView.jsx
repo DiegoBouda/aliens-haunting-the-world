@@ -3,6 +3,7 @@ import CollectionSelector from './CollectionSelector';
 import SearchBar from './SearchBar';
 import RadiusSlider from './RadiusSlider';
 import CorrelationTable from './CorrelationTable';
+import './style/CorrelationView.css';
 
 export default function CorrelationView() {
   const [baseCollection, setBaseCollection] = useState('haunted');
@@ -31,20 +32,24 @@ export default function CorrelationView() {
   };
 
   return (
-    <div>
-      <h2>Correlation Explorer</h2>
+    <div className="correlation-container">
+      <h2 className="view-title">Correlation Explorer</h2>
 
-      <CollectionSelector label="Base Collection:" onChange={setBaseCollection} />
-      <CollectionSelector label="Target Collection:" onChange={setTargetCollection} />
+      <div className="correlation-selectors">
+        <CollectionSelector label="Base Collection:" value={baseCollection} 
+          onChange={setBaseCollection} />
+        <CollectionSelector label="Target Collection:" value={targetCollection} 
+          onChange={setTargetCollection} />
+      </div>
 
       <SearchBar collection={baseCollection} onSelect={setSelectedBasePoint} />
       <RadiusSlider value={radius} onChange={setRadius} />
 
-      <button onClick={fetchNearby} disabled={!selectedBasePoint}>
+      <button className="find-button" onClick={fetchNearby} disabled={!selectedBasePoint}>
         Find Nearby Matches
       </button>
 
-      <CorrelationTable matches={nearbyMatches} collection={displayCollection}/>
+      <CorrelationTable matches={nearbyMatches} collection={displayCollection} />
     </div>
   );
 }

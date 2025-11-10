@@ -6,12 +6,33 @@ import statisticsRouter from './routers/statisticsRouter.js';
 import timelineRouter from './routers/timelineRouter.js';
 import correlationRouter from './routers/correlationRouter.js';
 
+const swaggerJSDoc = require('swagger-jsdoc');
+const swaggerUi = require('swagger-ui-express');
+
 const app = express();
 
 app.use(express.json());
 
 //Serve Static files
 app.use(express.static('../client/dist'));
+
+const swaggerDefinition = {
+  openapi: '3.0.0',
+  info: {
+    title: 'Express API for JSONPlaceholder',
+    version: '1.0.0',
+  },
+};
+
+const options = {
+  swaggerDefinition,
+  // Paths to files containing OpenAPI definitions
+  apis: ['./server/routers/*.js'],
+};
+
+const swaggerSpec = swaggerJSDoc(options);
+
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 
 //Routes
