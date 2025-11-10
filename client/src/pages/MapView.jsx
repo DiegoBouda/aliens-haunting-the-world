@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import MapFilters from './Filters/MapFilters';
-import MapContainer from './MapContainer';
+import MapFilters from '../MapView/Filters/MapFilters';
+import MapContainer from '../MapView/MapContainer';
 
 export default function MapView() {
   const [timeline, setTimeline] = useState(null);
@@ -58,16 +58,24 @@ export default function MapView() {
   };
 
   return (
-    <div className="map-view">
-      <MapFilters
-        timeline={timeline}
-        range={range}
-        setRange={setRange}
-        states={states}
-        setStates={setStates}
-        onFilterApply={fetchUfoData}
-      />
-      <MapContainer haunted={hauntedData} ufo={ufoData} />
+    <div className="view-container dark-gradient">
+      <div className="view-content">
+        <h1 className="view-title">View 1: Heat Map</h1>
+        <div className="content-section">
+          <div className="content-card">
+            <h2>Show Heat Map here</h2>   
+            <MapFilters
+              timeline={timeline}
+              range={range}
+              setRange={setRange}
+              states={states}
+              setStates={setStates}
+              onFilterApply={fetchUfoData}
+            />
+            <MapContainer haunted={hauntedData} ufo={ufoData} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

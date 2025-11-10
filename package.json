@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamdiegoritikroman/520-project-tsoi-bouda-daswani/issues"
   },
-  "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamdiegoritikroman/520-project-tsoi-bouda-daswani#readme"
+  "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamdiegoritikroman/520-project-tsoi-bouda-daswani#readme",
+  "dependencies": {
+    "react-router-dom": "^7.9.5"
+  }
 }
