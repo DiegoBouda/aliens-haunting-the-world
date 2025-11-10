@@ -2,8 +2,9 @@
 import { Bar } from "react-chartjs-2";
 
 export default function BarChart({ chartData }) {
-    <div className="chart-container">
-        <h2 className="chartTitle">UFO vs Haunted Sightings by State</h2>
+    return(
+      <div className="chart-container">
+        <h2>UFO vs Haunted Sightings by State</h2>
         <Bar
           data={chartData}
           options={{
@@ -27,5 +28,6 @@ export default function BarChart({ chartData }) {
             },
           }}
         />
-    </div>
+      </div>
+    );
 }
