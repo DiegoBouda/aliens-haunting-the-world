@@ -1,5 +1,23 @@
 
 import { Bar } from "react-chartjs-2";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+} from "chart.js";
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 export default function BarChart({ chartData }) {
     return(
@@ -9,6 +27,7 @@ export default function BarChart({ chartData }) {
           data={chartData}
           options={{
             responsive: true,
+            maintainAspectRatio: false,
             plugins: {
               legend: {
                 position: "top",
@@ -21,6 +40,7 @@ export default function BarChart({ chartData }) {
             scales: {
               x: {
                 ticks: { autoSkip: false, maxRotation: 60, minRotation: 45 },
+                grid: { display: false },
               },
               y: {
                 beginAtZero: true,
