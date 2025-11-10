@@ -8,7 +8,7 @@ export default function View2() {
             <h2>Counts of alien with count of haunted places by count per state</h2>
           </div>
         </div>
+      </div>
     </div>
-  </div>
   );
 }
