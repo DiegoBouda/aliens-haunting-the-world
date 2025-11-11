@@ -8,11 +8,11 @@ export default function StateSelector({ total, visibleStates, setVisibleStates }
         value={visibleStates}
         onChange={(e) => setVisibleStates(Number(e.target.value))}
       >
-        {options.map((n) => (
+        {options.map((n) => 
           <option key={n} value={n}>
             {n === total ? 'All' : n}
           </option>
-        ))}
+        )}
       </select>
       <span>states</span>
     </div>

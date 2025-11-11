@@ -51,11 +51,10 @@ export default function ChartView() {
               visibleStates={visibleStates}
               setVisibleStates={setVisibleStates}
             />
-            {data.length > 0 ? (
+            {data.length > 0 ? 
               <BarChart chartData={chartData} />
-            ) : (
-              <p>Loading chart...</p>
-            )}
+              : <p>Loading chart...</p>
+            }
           </div>
         </div>
       </div>

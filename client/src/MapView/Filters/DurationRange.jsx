@@ -51,7 +51,7 @@ export default function DurationRange({ timeline, range, setRange }) {
 function formatForInput(dateStr) {
   const [m, d, rest] = dateStr.split('/');
   const [y, time] = rest.split(' ');
-  let [hours, minutes] = time.split(':');
+  const [hours, minutes] = time.split(':');
   if (hours === '24') {
     const date = new Date(`${m}/${parseInt(d) + 1}/${y}`);
     return `${date.toISOString().slice(0, 10)}T00:${minutes}`;

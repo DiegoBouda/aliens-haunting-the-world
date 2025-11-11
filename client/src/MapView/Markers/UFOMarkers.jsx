@@ -35,7 +35,7 @@ export default function UFOMarkers({ data }) {
         }}
       >
         <Popup>
-          {info ? (
+          {info ? 
             <>
               <b>{info.city}, {info.state}</b><br />
               <b>Date:</b> {info.datetime}<br />
@@ -43,9 +43,8 @@ export default function UFOMarkers({ data }) {
               <b>Duration:</b> {info.duration}<br />
               <b>Description:</b> {info.comments}
             </>
-          ) : (
-            <>Loading sighting details...</>
-          )}
+            : <>Loading sighting details...</>
+          }
         </Popup>
       </Marker>
     );

@@ -22,11 +22,11 @@ export default function StateSelect({ states, setStates }) {
         onChange={handleChange}
         className="border p-2 rounded h-48"
       >
-        {allStates.map(code => (
+        {allStates.map(code => 
           <option key={code} value={code}>
             {code}
           </option>
-        ))}
+        )}
       </select>
     </div>
   );

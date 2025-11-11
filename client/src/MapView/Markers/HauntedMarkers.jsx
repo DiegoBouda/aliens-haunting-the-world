@@ -33,14 +33,13 @@ export default function HauntedMarkers({ data }) {
         }}
       >
         <Popup>
-          {info ? (
+          {info ? 
             <>
               <b>{info.city}, {info.state}</b><br />
               {info.description}
             </>
-          ) : (
-            <>Loading haunted place details...</>
-          )}
+            : <>Loading haunted place details...</>
+          }
         </Popup>
       </Marker>
     );
