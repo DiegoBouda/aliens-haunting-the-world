@@ -36,11 +36,35 @@ router.get('/', (req, res) => {
 });
 
 /**
- * GET /api/locations/ufo
- * Returns coordinates for all UFO sightings.
- * @route GET /api/locations/ufo
- * @returns {Array<Object>} 200 - UFO location data.
- * @throws {500} Error - If database fetch fails.
+ * @swagger
+ * /api/locations/ufo:
+ *   get:
+ *     summary: Get all UFO sighting coordinates
+ *     description: Fetches all UFO location data from the database.
+ *     tags: [Locations]
+ *     responses:
+ *       200:
+ *         description: A list of UFO locations
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   name:
+ *                     type: string
+ *                   coordinates:
+ *                     type: object
+ *                     properties:
+ *                       lat:
+ *                         type: number
+ *                       lng:
+ *                         type: number
+ *                   description:
+ *                     type: string
+ *       500:
+ *         description: Server error while fetching UFO locations
  */
 router.get('/ufo', async (req, res) => {
   try {
@@ -53,11 +77,35 @@ router.get('/ufo', async (req, res) => {
 });
 
 /**
- * GET /api/locations/haunted
- * Returns coordinates for all haunted places.
- * @route GET /api/locations/haunted
- * @returns {Array<Object>} 200 - Haunted location data.
- * @throws {500} Error - If database fetch fails.
+ * @swagger
+ * /api/locations/haunted:
+ *   get:
+ *     summary: Get all haunted place coordinates
+ *     description: Fetches all haunted location data from the database.
+ *     tags: [Locations]
+ *     responses:
+ *       200:
+ *         description: A list of haunted locations
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   name:
+ *                     type: string
+ *                   coordinates:
+ *                     type: object
+ *                     properties:
+ *                       lat:
+ *                         type: number
+ *                       lng:
+ *                         type: number
+ *                   description:
+ *                     type: string
+ *       500:
+ *         description: Server error while fetching haunted locations
  */
 router.get('/haunted', async (req, res) => {
   try {

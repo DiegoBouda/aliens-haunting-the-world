@@ -5,9 +5,8 @@ import locationsRouter from './routers/locationsRouter.js';
 import statisticsRouter from './routers/statisticsRouter.js';
 import timelineRouter from './routers/timelineRouter.js';
 import correlationRouter from './routers/correlationRouter.js';
-
-const swaggerJSDoc = require('swagger-jsdoc');
-const swaggerUi = require('swagger-ui-express');
+import swaggerJSDoc from 'swagger-jsdoc';
+import swaggerUi from 'swagger-ui-express';
 
 const app = express();
 
@@ -19,15 +18,16 @@ app.use(express.static('../client/dist'));
 const swaggerDefinition = {
   openapi: '3.0.0',
   info: {
-    title: 'Express API for JSONPlaceholder',
+    title: 'Paranormal Activity API',
     version: '1.0.0',
+    description: 'API for UFO sightings, haunted locations, and related statistics.',
   },
 };
 
 const options = {
   swaggerDefinition,
   // Paths to files containing OpenAPI definitions
-  apis: ['./server/routers/*.js'],
+  apis: ['./routers/*.js'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
