@@ -2,6 +2,14 @@ import express from 'express';
 import { db } from '../db/db.js';
 const router = express.Router();
 
+
+/**
+ * @swagger
+ * tags:
+ *   name: Locations
+ *   description: Endpoints for fetching UFO and haunted location data
+ */
+
 /**
  * GET /api/locations
  * Returns sample location data for debugging or placeholder client use.

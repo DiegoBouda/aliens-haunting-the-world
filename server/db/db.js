@@ -148,6 +148,14 @@ class DB {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();
   }
 
+  /**
+   * Finds nearby locations within a specified radius of given coordinates.
+   * @param {string} targetCollection - The name of the collection to search in.
+   * @param {number[]} coordinates - The [longitude, latitude] coordinates to search around.
+   * @param {number} radiusInMeters - The search radius in meters.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of nearby location objects,
+   * each containing distance, city, state, and additional fields depending on the collection.
+   */
   async findNearbyLocations(targetCollection, coordinates, radiusInMeters) {
     await this.setCollection(targetCollection);
     
@@ -176,6 +184,16 @@ class DB {
     ]).toArray();
   }
 
+  /**
+   * Searches for locations by city or state name in the specified collection.
+   * @param {string} collection - The name of the collection to search in.
+   * @param {string} searchTerm - The text to search for (matched against city or state fields).
+   * @param {number} [limit=10] - The maximum number of matching results to return.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of matching documents containing
+   * city, state, and location information.
+   * 
+   * @throws {Error} If the search term is not provided.
+   */
   async searchLocations(collection, searchTerm, limit = 10) {
     if (!searchTerm) {
       throw new Error('Search term is required');

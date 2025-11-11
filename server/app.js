@@ -35,9 +35,7 @@ const swaggerSpec = swaggerJSDoc(options);
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 
-//Routes
-app.use('/api/ufo', ufoRouter);
-app.use('/api/haunted', hauntedRouter);
+//Route
 
 app.get('/', (req, res) => {
   res.send('Hello from the backend server!');
