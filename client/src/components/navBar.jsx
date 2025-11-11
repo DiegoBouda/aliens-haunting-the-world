@@ -20,7 +20,7 @@ export default function Navbar({ currentView, setCurrentView }) {
         </li>
         <li>
           <button 
-            onClick={() => setCurrentView('view2')}
+            onClick={() => setCurrentView('ChartView')}
             className={`nav-button ${currentView === 'view2' ? 'active' : ''}`}
           >
             View 2

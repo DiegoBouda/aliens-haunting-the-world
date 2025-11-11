@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Navbar from './components/NavBar';
 import Home from './pages/Home';
 import MapView from './pages/MapView';
-import View2 from './pages/View2';
+import ChartView from './pages/ChartView';
 import View3 from './pages/View3';
 import About from './pages/About';
 
@@ -14,7 +14,7 @@ function App() {
       <Navbar currentView={currentView} setCurrentView={setCurrentView} />
       {currentView === 'home' && <Home />}
       {currentView === 'MapView' && <MapView />}
-      {currentView === 'view2' && <View2 />}
+      {currentView === 'ChartView' && <ChartView />}
       {currentView === 'view3' && <View3 />}
       {currentView === 'about' && <About />}
     </div>

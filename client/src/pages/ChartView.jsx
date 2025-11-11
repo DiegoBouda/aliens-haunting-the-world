@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import BarChart from "../components/BarChart";
 import StateSelector from "../components/StateSelector";
 
-export default function View2() {
+export default function ChartView() {
   const [data, setData] = useState([]);
   const [visibleStates, setVisibleStates] = useState(10);
   
