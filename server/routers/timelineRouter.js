@@ -1,5 +1,6 @@
 import express from 'express';
 const router = express.Router();
+import { db } from '../db/db.js';
 
 /**
  * GET /api/timeline
@@ -22,5 +23,17 @@ router.get('/', (req, res) => {
 
   res.json(sampleTimeline);
 });
+
+router.get('/timeRange', async (req, res) => {
+  try {
+    await db.setCollection(process.env.UFO_COLLECTION);
+    const [min] = await db.collection.find().sort({ datetime: 1 }).limit(1).toArray();
+    const [max] = await db.collection.find().sort({ datetime: -1 }).limit(1).toArray();
+    res.json({ start: min.datetime, end: max.datetime });
+  } catch {
+    res.status(500).json({ error: 'Error fetching timeline range' });
+  }
+});
+
 
 export default router;
