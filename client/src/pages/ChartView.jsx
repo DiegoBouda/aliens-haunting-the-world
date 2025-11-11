@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import BarChart from "../components/BarChart";
-import StateSelector from "../components/StateSelector";
+import { useEffect, useState } from 'react';
+import BarChart from '../components/BarChart';
+import StateSelector from '../components/StateSelector';
 
 export default function ChartView() {
   const [data, setData] = useState([]);
@@ -18,9 +18,9 @@ export default function ChartView() {
       } catch (err) {
         console.error('Error fetching Regional data:', err);
       }
-    }
+    };
     fetchData();
-  }, [])
+  }, []);
 
   const filteredData = data.slice(0, visibleStates);
 
@@ -28,14 +28,14 @@ export default function ChartView() {
     labels: filteredData.map((item) => item.area),
     datasets: [
       {
-        label: "UFO Sightings",
+        label: 'UFO Sightings',
         data: filteredData.map((item) => item.ufo),
         backgroundColor: 'rgba(255, 0, 55, 1)',
       },
       {
-        label: "Haunted Locations",
+        label: 'Haunted Locations',
         data: filteredData.map((item) => item.haunted),
-        backgroundColor: "rgba(72, 0, 253, 0.7)",
+        backgroundColor: 'rgba(72, 0, 253, 0.7)',
       },
     ],
   };
