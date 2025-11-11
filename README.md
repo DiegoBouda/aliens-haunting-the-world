@@ -2,20 +2,28 @@
 
 ## Aliens Haunting the World
 
-### Description: 
+### Description
+A web app that visualizes alien sightings and haunted locations across the United States to explore potential correlations - attempting to prove that aliens may already be among us.
 
-Visualizing alien sightings as well as haunted places across US to show the correlation to try and prove that aliens are already among us. 
+### Goal
+To build an interactive data visualization combining UFO and paranormal activity reports using React, Express, and MongoDB.
 
+---
 
-### Structure
+## Project Structure
 
-There are two directories in the __root__ of the project.
+```
+/
+├── server/          # Express backend (API + MongoDB connection + tests) 
+├── client/          # React frontend
+├── planning/        # Wireframes and design assets
+├── docs/            # Documents (frontend design doc)
+└── package.json     # Root scripts for setup and build
+```
+The server handles API requests and serves the built React app.
+There are three package.json files - one in each of the root, client, and server directories.
 
-* The Express server is in `server/`
-* The React app is in `hauntedAliens/
-* The server responds to API calls and serves the __built__ React app.
-
-There are 3 package.json files -- see what `scripts` they define.
+---
 
 ## Wireframes
 
@@ -24,63 +32,83 @@ There are 3 package.json files -- see what `scripts` they define.
 ![Wireframes](./planning/view2.png)
 ![Wireframes](./planning/view3.png)
 
+## UI Screenshots
 
-## Setup
+![alt text](assets/home.png)
+![alt text](assets/map.png)
+![alt text](assets/chart.png)
+![alt text](assets/correlation.png)
+![alt text](assets/about.png)
 
-To install all the dependencies and build the React app run:
+---
 
+## Setup Instructions
+### 1. Clone the Repository
+```bash
+git clone <repo_url>
+cd 520-Project-Tsoi-Bouda-Daswani
 ```
+
+### 2. Install Dependencies
+From the root, client and server (3 times):
+```bash
+npm install
+```
+
+Then build the React app:
+```bash
 npm run build
 ```
 
-### To run the app
-
-#### Just the client
-
-```
-cd metro-client
-npm run dev
-```
-
-### Just the server
-
-cd server
-npm run dev
-
-### Client and Server
-
-node api.mjs
-
-
-### Env setup before running the app
-
-```
-ATLAS_URI_DEV="enter_uri_here"
+### 3. Environment Variables
+Create a .env file in the server/ directory with:
+``` bash
+ATLAS_URI_DEV="enter_your_mongo_uri_here"
 DB_NAME=proj
 UFO_COLLECTION=ufo
 HAUNTED_COLLECTION=haunted
 ```
 
-### Fastest way to run the app
-
+### 4. Run the App
+#### Option A: Client Only
+```bash
+cd hauntedAliens
+npm run dev
 ```
+
+#### Option B: Server Only
+```bash
 cd server
-npm install dotenv
+npm run dev
 ```
 
-#### Go back to root
-
-```
-cd ../
+#### Option C: Full App
+From the root:
+```bash
+npm build
 npm start
 ```
 
-![alt text](assets/image.png)
+---
 
+## Attributions
 
-![alt text](assets/image2.png)
+### Data Sources
 
+#### Haunted Places Dataset
+https://www.kaggle.com/datasets/sujaykapadnis/haunted-places
+- Locations of haunted places across the US
+- Has coordinates, descriptions, and other location info
 
-![alt text](assets/image-1.png)
+#### UFO Sightings Dataset
+https://www.kaggle.com/datasets/NUFORC/ufo-sightings
+- Database of UFO sighting reports
+- Includes dates, locations, and what people saw
 
-![alt text](assets/image-3.png)
+### Libraries & Tools
+- React + Vite
+- Chart.js
+- Express + Node.js
+- MongoDB
+- Leaflet (interactive maps)
+- dotenv (environment management)
