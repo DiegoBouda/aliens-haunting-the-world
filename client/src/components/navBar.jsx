@@ -12,8 +12,8 @@ export default function Navbar({ currentView, setCurrentView }) {
         </li>
         <li>
           <button 
-            onClick={() => setCurrentView('view1')}
-            className={`nav-button ${currentView === 'view1' ? 'active' : ''}`}
+            onClick={() => setCurrentView('MapView')}
+            className={`nav-button ${currentView === 'MapView' ? 'active' : ''}`}
           >
             View 1
           </button>

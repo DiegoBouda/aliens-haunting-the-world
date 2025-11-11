@@ -6,6 +6,7 @@ import MapView from './pages/MapView';
 import View2 from './pages/View2';
 import View3 from './pages/View3';
 import About from './pages/About';
+
 function App() {
   const [currentView, setCurrentView] = useState('home');
   return (

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 
@@ -7,12 +8,46 @@ const ufoIcon = new L.Icon({
 });
 
 export default function UFOMarkers({ data }) {
-  return data.map((sighting, i) => (
-    <Marker key={i} position={[sighting.latitude, sighting.longitude]} icon={ufoIcon}>
-      <Popup>
-        <b>{sighting.city}, {sighting.state}</b><br />
-        Shape: {sighting.shape}
-      </Popup>
-    </Marker>
-  ));
+  console.log('creating ufo markers');
+
+  const [details, setDetails] = useState({});
+
+  const fetchDetails = async (id) => {
+    if (details[id]) return;
+    try {
+      const res = await fetch(`/api/ufo/byId/${id}`);
+      const info = await res.json();
+      setDetails((prev) => ({ ...prev, [id]: info }));
+    } catch (err) {
+      console.error('Error fetching UFO details:', err);
+    }
+  };
+
+  return data.map((sighting, i) => {
+    const info = details[sighting._id];
+    return (
+      <Marker
+        key={sighting._id || i}
+        position={[sighting.latitude, sighting.longitude]}
+        icon={ufoIcon}
+        eventHandlers={{
+          click: () => fetchDetails(sighting._id),
+        }}
+      >
+        <Popup>
+          {info ? (
+            <>
+              <b>{info.city}, {info.state}</b><br />
+              <b>Date:</b> {info.datetime}<br />
+              <b>Shape:</b> {info.shape}<br />
+              <b>Duration:</b> {info.duration}<br />
+              <b>Description:</b> {info.comments}
+            </>
+          ) : (
+            <>Loading sighting details...</>
+          )}
+        </Popup>
+      </Marker>
+    );
+  });
 }
