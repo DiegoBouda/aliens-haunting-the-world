@@ -20,7 +20,8 @@
     "globals": "^16.4.0",
     "mocha": "^11.7.4",
     "sinon": "^21.0.0",
-    "supertest": "^7.1.4"
+    "supertest": "^7.1.4",
+    "swagger-jsdoc": "^6.2.8"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
