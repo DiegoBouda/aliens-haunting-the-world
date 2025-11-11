@@ -1,5 +1,3 @@
-/* eslint-env mocha */
-/* eslint-disable no-undef */
 import request from 'supertest';
 import { expect } from 'chai';
 import express from 'express';
