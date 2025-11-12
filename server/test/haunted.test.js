@@ -63,7 +63,7 @@ describe('Haunted Router', () => {
 
     const res = await request(app).get('/api/haunted/byId/aaaaaaaaaaaaaaaaaaaaaaaa');
     expect(res.status).to.equal(404);
-    expect(res.body.error).to.equal('Haunted Place not found');
+    expect(res.body.error).to.equal('Haunted place not found');
 
     setCollectionStub.restore();
   });
