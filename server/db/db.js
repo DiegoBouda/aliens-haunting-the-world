@@ -34,6 +34,10 @@ class DB {
     instance.db = await instance.mongoClient.db(dbName);
     // Send a ping to confirm a successful connection
     await instance.mongoClient.db(dbName).command({ ping: 1 });
+
+    await instance.db.collection('haunted').createIndex({ location: '2dsphere' });
+    await instance.db.collection('ufo').createIndex({ location: '2dsphere' });
+
     console.log('Successfully connected to MongoDB database ' + dbName);
   }
   //set the collection desired
@@ -142,6 +146,70 @@ class DB {
    */
   findLimited(collectionName, limit = 5) {
     return instance.db.collection(collectionName).find({}).limit(limit).toArray();
+  }
+
+  /**
+   * Finds nearby locations within a specified radius of given coordinates.
+   * @param {string} targetCollection - The name of the collection to search in.
+   * @param {number[]} coordinates - The [longitude, latitude] coordinates to search around.
+   * @param {number} radiusInMeters - The search radius in meters.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of nearby location objects,
+   * each containing distance, city, state, and additional fields depending on the collection.
+   */
+  async findNearbyLocations(targetCollection, coordinates, radiusInMeters) {
+    await this.setCollection(targetCollection);
+    
+    const isUFO = targetCollection === 'ufo';
+    const projection = isUFO
+      ? { _id: 0, city: 1, state: 1, distance: 1, datetime: 1, shape: 1 }
+      : { _id: 0, city: 1, state: 1, distance: 1, description: 1};
+    
+    return instance.collection.aggregate([
+      {
+        /**
+         * code used to get nearby locations 
+         * https://www.mongodb.com/community/forums/t/
+         * query-by-location-when-radius-is-declared-in-queried-documents/113462
+         */
+        $geoNear: {
+          near: { type: 'Point', coordinates },
+          distanceField: 'distance',
+          maxDistance: radiusInMeters,
+          spherical: true
+        }
+      },
+      { $match: { distance: { $gt: 1 } } },
+      { $project: projection },
+      { $sort: { distance: 1 } }
+    ]).toArray();
+  }
+
+  /**
+   * Searches for locations by city or state name in the specified collection.
+   * @param {string} collection - The name of the collection to search in.
+   * @param {string} searchTerm - The text to search for (matched against city or state fields).
+   * @param {number} [limit=10] - The maximum number of matching results to return.
+   * @returns {Promise<Array<Object>>} - Resolves with an array of matching documents containing
+   * city, state, and location information.
+   * 
+   * @throws {Error} If the search term is not provided.
+   */
+  async searchLocations(collection, searchTerm, limit = 10) {
+    if (!searchTerm) {
+      throw new Error('Search term is required');
+    }
+
+    await this.setCollection(collection);
+
+    const query = {
+      $or: [
+        { city: { $regex: searchTerm, $options: 'i' } },
+        { state: { $regex: searchTerm, $options: 'i' } }
+      ]
+    };
+
+    return instance.collection.find(query).project(
+      { city: 1, state: 1, location: 1, _id: 0 }).limit(limit).toArray();
   }
 }
 

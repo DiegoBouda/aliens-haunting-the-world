@@ -2,6 +2,14 @@ import express from 'express';
 import { db } from '../db/db.js';
 const router = express.Router();
 
+
+/**
+ * @swagger
+ * tags:
+ *   name: Locations
+ *   description: Endpoints for fetching UFO and haunted location data
+ */
+
 /**
  * GET /api/locations
  * Returns sample location data for debugging or placeholder client use.
@@ -36,15 +44,38 @@ router.get('/', (req, res) => {
 });
 
 /**
- * GET /api/locations/ufo
- * Returns coordinates for all UFO sightings.
- * @route GET /api/locations/ufo
- * @returns {Array<Object>} 200 - UFO location data.
- * @throws {500} Error - If database fetch fails.
+ * @swagger
+ * /api/locations/ufo:
+ *   get:
+ *     summary: Get all UFO sighting coordinates
+ *     description: Fetches all UFO location data from the database.
+ *     tags: [Locations]
+ *     responses:
+ *       200:
+ *         description: A list of UFO locations
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   name:
+ *                     type: string
+ *                   coordinates:
+ *                     type: object
+ *                     properties:
+ *                       lat:
+ *                         type: number
+ *                       lng:
+ *                         type: number
+ *                   description:
+ *                     type: string
+ *       500:
+ *         description: Server error while fetching UFO locations
  */
 router.get('/ufo', async (req, res) => {
   try {
-    await db.connect(process.env.DB_NAME);
     const locations = await db.getLocations(process.env.UFO_COLLECTION);
     res.json(locations);
   } catch (err) {
@@ -54,15 +85,38 @@ router.get('/ufo', async (req, res) => {
 });
 
 /**
- * GET /api/locations/haunted
- * Returns coordinates for all haunted places.
- * @route GET /api/locations/haunted
- * @returns {Array<Object>} 200 - Haunted location data.
- * @throws {500} Error - If database fetch fails.
+ * @swagger
+ * /api/locations/haunted:
+ *   get:
+ *     summary: Get all haunted place coordinates
+ *     description: Fetches all haunted location data from the database.
+ *     tags: [Locations]
+ *     responses:
+ *       200:
+ *         description: A list of haunted locations
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   name:
+ *                     type: string
+ *                   coordinates:
+ *                     type: object
+ *                     properties:
+ *                       lat:
+ *                         type: number
+ *                       lng:
+ *                         type: number
+ *                   description:
+ *                     type: string
+ *       500:
+ *         description: Server error while fetching haunted locations
  */
 router.get('/haunted', async (req, res) => {
   try {
-    await db.connect(process.env.DB_NAME);
     const locations = await db.getLocations(process.env.HAUNTED_COLLECTION);
     res.json(locations);
   } catch (err) {

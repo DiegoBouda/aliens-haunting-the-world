@@ -19,6 +19,7 @@
   },
   "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamdiegoritikroman/520-project-tsoi-bouda-daswani#readme",
   "dependencies": {
+<<<<<<< HEAD
     "chart.js": "^4.5.1",
     "react-chartjs-2": "^5.3.1",
     "react-router-dom": "^7.9.5"
@@ -28,5 +29,10 @@
     "eslint": "^9.39.1",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^16.5.0"
+=======
+    "react-router-dom": "^7.9.5",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+>>>>>>> 67ad95bb92d3bbcfe981b9a4cb3933cd06151af5
   }
 }
