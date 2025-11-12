@@ -1,6 +1,6 @@
 import CorrelationView from '../TableView/CorrelationView';
 
-export default function View3() {
+export default function TableView() {
   return (
     <div className="view-container dark-gradient">
       <div className="view-content">
