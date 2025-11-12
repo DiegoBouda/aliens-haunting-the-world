@@ -35,15 +35,14 @@ We can see if there are any patterns between where people report UFO sightings v
 - **Returns**: Counts of UFO vs haunted locations by area
 - Used for the bar chart data
 
-### Endpoint 3: `/api/timeline`
+### Endpoint 3: `/api/correlation`
 - **GET** request
-- **Query params**:
-  - `type` - ufo, haunted, or both
-  - `startDate` and `endDate` - optional date range
-  - if none then it will default to whichever dataset starts later
-- **Returns**: Time series data showing report frequency over time
-- Used for the timeline chart
-
+- **Query params:**
+  - `baseType` - either "haunted" or "ufo"
+  - `baseId` - the selected location ID
+  - `radius` - search radius in km or miles
+- **Returns:** Array of nearby matches from the other dataset
+- Used to populate the correlation table  
 
 ## Visualizations
 
@@ -57,10 +56,8 @@ Shows UFO vs haunted place counts side-by-side for each region. We'll add some f
 
 This helps people quickly compare which phenomenon is more common in different areas.
 
-### Timeline (View 3)
-Line chart showing how reports have changed over the years. Two lines - one for UFOs, one for haunted places.
-
-People can see trends like whether UFO sightings peaked in the 90s or if certain decades had more paranormal activity. Maybe haunted place reports have stayed steady while UFO sightings have changed?
+### Correlation Explorer (View 3)
+Table showing overlaps between UFO sightings and haunted places. Users select either a haunted place or a UFO sighting, set a search radius, and see all nearby matches.  
 
 
 ## Views
@@ -78,11 +75,11 @@ People can see trends like whether UFO sightings peaked in the 90s or if certain
 - Fun caption pointing out interesting stats
 - Description text above the chart
 
-### View 3: Timeline
-- Line chart over multiple years/decades
-- Shows trends for both types of sightings
-- Can filter by date range
-- Descriptive text explaining what the patterns mean
+### View 3: Correlation Explorer
+- Table showing overlaps based on user-selected base location and radius
+- Radius slider to adjust search area
+- Each row shows a location and number of nearby matches
+- Hover or click rows to see more info about matches
 
 The page scrolls vertically - map at top, then bar chart, then timeline. Each section takes up most of the screen so you focus on one visualization at a time.
 
@@ -101,11 +98,12 @@ The page scrolls vertically - map at top, then bar chart, then timeline. Each se
 - Sort bars different ways
 - Bars animate in when you scroll to them
 
-### Timeline stuff:
-- Hover over points to see specific data
-- Drag to select a time range
-- Toggle UFO/haunted lines on and off
-- Click points to see what happened that year
+### Correlation Explorer stuff:
+- Select a base location (UFO or haunted)
+- Set a search radius using slider
+- Table updates to show all nearby matches
+- Sort table by location name or number of matches
+- Click to highlight corresponding markers on the map (optional)
 
 ### General stuff:
 - Works on phones, tablets, and computers
@@ -119,7 +117,7 @@ The page scrolls vertically - map at top, then bar chart, then timeline. Each se
 2. Basic filtering (show UFOs, haunted, or both)
 3. Click markers to see details
 4. Bar chart comparing regions
-5. Timeline showing trends
+5. Correlation Explorer table with radius search
 6. Works on mobile
 7. Handles loading and errors properly
 
