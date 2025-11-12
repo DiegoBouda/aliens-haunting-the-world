@@ -8,11 +8,30 @@ const router = express.Router();
 // db.setCollection(process.env.HAUNTED_COLLECTION);
 
 /**
- * GET /api/haunted
- * Fetches all haunted place records from the database.
- * @route GET /api/haunted
- * @returns {Array<Object>} 200 - Array of haunted place documents.
- * @throws {500} Error - Server error retrieving haunted places.
+ * @swagger
+ * tags:
+ *   name: Haunted
+ *   description: Endpoints for haunted place records
+ */
+
+
+/**
+ * @swagger
+ * /api/haunted:
+ *   get:
+ *     summary: Fetch all haunted place records
+ *     tags: [Haunted]
+ *     responses:
+ *       200:
+ *         description: Array of haunted place documents
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *       500:
+ *         description: Server error retrieving haunted places
  */
 router.get('/', async (req, res) => {
   try{
@@ -39,7 +58,32 @@ router.get('/client_stub', async (req, res) => {
   }
 });
 
-
+/**
+ * @swagger
+ * /api/haunted/bare-info:
+ *   get:
+ *     summary: Fetch only coordinates of all haunted places
+ *     tags: [Haunted]
+ *     responses:
+ *       200:
+ *         description: Array of coordinates
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   location:
+ *                     type: object
+ *                     properties:
+ *                       coordinates:
+ *                         type: array
+ *                         items:
+ *                           type: number
+ *       500:
+ *         description: Error retrieving haunted places
+ */
 router.get('/bare-info', async (req, res) => {
   try {
     const haunted = await db.readAll(process.env.HAUNTED_COLLECTION, {
@@ -51,7 +95,31 @@ router.get('/bare-info', async (req, res) => {
   }
 });
 
-
+/**
+ * @swagger
+ * /api/haunted/bare-info-SMALL:
+ *   get:
+ *     summary: Fetch a small subset (5) of haunted places with minimal info
+ *     tags: [Haunted]
+ *     responses:
+ *       200:
+ *         description: Array of simplified haunted place info
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id:
+ *                     type: string
+ *                   coordinates:
+ *                     type: array
+ *                     items:
+ *                       type: number
+ *       500:
+ *         description: Server error retrieving haunted places
+ */
 router.get('/bare-info-SMALL', async (req, res) => {
   try {
     const coupleHaunted = await db.findLimited(
@@ -75,7 +143,31 @@ router.get('/bare-info-SMALL', async (req, res) => {
 });
 
 
-
+/**
+ * @swagger
+ * /api/haunted/byId/{id}:
+ *   get:
+ *     summary: Fetch a haunted place by its ID
+ *     tags: [Haunted]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The ID of the haunted place
+ *     responses:
+ *       200:
+ *         description: Haunted place document
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *       404:
+ *         description: Haunted place not found
+ *       500:
+ *         description: Error fetching haunted place
+ */
 router.get('/byId/:id', async (req, res) => {
   console.log('GETTING HAUNTED INFO FOR POPUP');
   try {

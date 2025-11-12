@@ -3,6 +3,13 @@ const router = express.Router();
 import { db } from '../db/db.js';
 
 /**
+ * @swagger
+ * tags:
+ *   name: Timeline
+ *   description: Timeline data showing UFO and haunted events over time
+ */
+
+/**
  * GET /api/timeline
  * Returns timeline data showing UFO and haunted event counts over time.
  * @route GET /api/timeline
@@ -24,6 +31,31 @@ router.get('/', (req, res) => {
   res.json(sampleTimeline);
 });
 
+/**
+ * @swagger
+ * /api/timeline/timeRange:
+ *   get:
+ *     summary: Get the date range (start and end) of the timeline data
+ *     tags: [Timeline]
+ *     responses:
+ *       200:
+ *         description: Start and end dates for the timeline data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 start:
+ *                   type: string
+ *                   format: date
+ *                   example: "1995-01-01T00:00:00Z"
+ *                 end:
+ *                   type: string
+ *                   format: date
+ *                   example: "2023-12-31T23:59:59Z"
+ *       500:
+ *         description: Server error fetching timeline range
+ */
 router.get('/timeRange', async (req, res) => {
   try {
     await db.setCollection(process.env.UFO_COLLECTION);

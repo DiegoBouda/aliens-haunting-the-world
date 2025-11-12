@@ -1,5 +1,3 @@
-/* eslint-env mocha */
-/* eslint-disable no-undef */
 import app from '../app.js';
 import request from 'supertest';
 import * as chai from 'chai';

@@ -1,5 +1,3 @@
-/* eslint-env mocha */
-/* eslint-disable no-undef */
 import request from 'supertest';
 import { expect } from 'chai';
 import sinon from 'sinon';
@@ -11,7 +9,6 @@ let stubFindLimited;
 
 describe('Haunted Router', () => {
   before(() => {
-    sinon.stub(db, 'connect').resolves();
   
     stubReadAll = sinon.stub(db, 'readAll');
     stubFindLimited = sinon.stub(db, 'findLimited');

@@ -1,6 +1,6 @@
 import './App.css';
 import { useState } from 'react';
-import Navbar from './components/NavBar';
+import Navbar from './components/navBar';
 import Home from './pages/Home';
 import MapView from './pages/MapView';
 import ChartView from './pages/ChartView';

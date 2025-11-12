@@ -97,4 +97,20 @@ build-client:
     expire_in: 1 days
     when: on_success
     paths:
-      - client/build
+      - client/dist
+
+bundlesize-check:
+  stage: build
+  dependencies:
+    - install-client
+  script:
+    - cd client
+    - npm run build
+    - npm run bundlesize
+  only:
+    refs:
+      - main
+      - master
+      - staging
+      - merge_requests
+  allow_failure: false

@@ -18,6 +18,13 @@ const statesMap = {
   WI: 'Wisconsin', WY: 'Wyoming'
 };
 
+/**
+ * @swagger
+ * tags:
+ *   name: Statistics
+ *   description: Regional statistics for UFO and haunted locations
+ */
+
 
 router.get('/test', (req, res) => {
   const { groupBy } = req.query;
@@ -35,12 +42,41 @@ router.get('/test', (req, res) => {
 });
 
 /**
- * GET /api/statistics/regional
- * Returns merged UFO and haunted location statistics grouped by a region (default: state).
- * @route GET /api/statistics/regional
- * @queryParam {string} [groupBy=state] - The field to group data by.
- * @returns {Array<Object>} 200 - Array of region statistics with UFO and haunted counts.
- * @throws {500} Error - If data aggregation fails.
+ * @swagger
+ * /api/statistics/regional:
+ *   get:
+ *     summary: Retrieves combined UFO and haunted location statistics grouped by state or region
+ *     tags: [Statistics]
+ *     parameters:
+ *       - in: query
+ *         name: groupBy
+ *         schema:
+ *           type: string
+ *           enum: [state, region]
+ *           default: state
+ *         required: false
+ *         description: Determines how the data should be grouped (default is "state")
+ *     responses:
+ *       200:
+ *         description: Combined statistics for UFO and haunted sightings
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   area:
+ *                     type: string
+ *                     example: California
+ *                   ufo:
+ *                     type: integer
+ *                     example: 15
+ *                   haunted:
+ *                     type: integer
+ *                     example: 10
+ *       500:
+ *         description: Error retrieving statistics
  */
 router.get('/', async (req, res) => {
   try{

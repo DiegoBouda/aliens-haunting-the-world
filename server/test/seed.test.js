@@ -1,5 +1,3 @@
-/* eslint-env mocha */
-/* eslint-disable no-undef */
 import { cleanHaunted, cleanUfo, loadCSV, parseLine } from '../utils/seed.mjs';
 import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';

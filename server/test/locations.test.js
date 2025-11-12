@@ -1,5 +1,3 @@
-/* eslint-env mocha */
-/* eslint-disable no-undef */
 import request from 'supertest';
 import { expect } from 'chai';
 import app from '../app.js';
@@ -10,7 +8,6 @@ let stubGetLocations;
 
 describe('GET /api/locations', () => {
   beforeEach(() => {
-    sinon.stub(db, 'connect').resolves();
     stubGetLocations = sinon.stub(db, 'getLocations'); 
     stubGetLocations.resolves([
       { name: 'Test UFO', type: 'ufo', state: 'TestState' }

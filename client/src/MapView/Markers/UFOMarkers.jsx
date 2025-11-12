@@ -8,8 +8,6 @@ const ufoIcon = new L.Icon({
 });
 
 export default function UFOMarkers({ data }) {
-  console.log('creating ufo markers');
-
   const [details, setDetails] = useState({});
 
   const fetchDetails = async (id) => {

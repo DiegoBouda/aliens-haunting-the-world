@@ -12,7 +12,7 @@ export default function DurationRange({ timeline, range, setRange }) {
       setEnd(formattedEnd);
       setRange({ start: formattedStart, end: formattedEnd });
     }
-  }, [timeline]);
+  }, [timeline, range.start, range.end, setRange]);
 
   const handleApply = () => {
     setRange({ start, end });
