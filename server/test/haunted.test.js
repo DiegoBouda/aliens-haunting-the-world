@@ -43,6 +43,43 @@ describe('Haunted Router', () => {
     stubReadAll.resolves([{ name: 'Place 1' }, { name: 'Place 2' }]);
   });
 
+  it('should return a haunted place by ID', async () => {
+    const fakePlace = { _id: 'aaaaaaaaaaaaaaaaaaaaaaaa', name: 'Haunted House' };
+    const setCollectionStub = sinon.stub(db, 'setCollection').resolves();
+    const findOneStub = sinon.stub().resolves(fakePlace);
+    db.collection = { findOne: findOneStub };
+
+    const res = await request(app).get(`/api/haunted/byId/${fakePlace._id}`);
+    expect(res.status).to.equal(200);
+    expect(res.body).to.deep.equal(fakePlace);
+
+    setCollectionStub.restore();
+  });
+
+  it('should return 404 if place not found', async () => {
+    const setCollectionStub = sinon.stub(db, 'setCollection').resolves();
+    const findOneStub = sinon.stub().resolves(null);
+    db.collection = { findOne: findOneStub };
+
+    const res = await request(app).get('/api/haunted/byId/aaaaaaaaaaaaaaaaaaaaaaaa');
+    expect(res.status).to.equal(404);
+    expect(res.body.error).to.equal('Haunted Place not found');
+
+    setCollectionStub.restore();
+  });
+
+  it('should return 500 if database call fails', async () => {
+    const setCollectionStub = sinon.stub(db, 'setCollection').resolves();
+    const findOneStub = sinon.stub().rejects(new Error('DB error'));
+    db.collection = { findOne: findOneStub };
+
+    const res = await request(app).get('/api/haunted/byId/aaaaaaaaaaaaaaaaaaaaaaaa');
+    expect(res.status).to.equal(500);
+    expect(res.body.error).to.include('Error fetching haunted place by ID');
+
+    setCollectionStub.restore();
+  });
+
   after(() => {
     stubReadAll.restore();
     stubFindLimited.restore();
