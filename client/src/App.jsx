@@ -6,17 +6,19 @@ import MapView from './pages/MapView';
 import ChartView from './pages/ChartView';
 import View3 from './pages/View3';
 import About from './pages/About';
+import Footer from './components/Footer';
 
 function App() {
   const [currentView, setCurrentView] = useState('home');
   return (
-    <div className="min-h-screen bg-black">
+    <div className="app">
       <Navbar currentView={currentView} setCurrentView={setCurrentView} />
       {currentView === 'home' && <Home />}
       {currentView === 'MapView' && <MapView />}
       {currentView === 'ChartView' && <ChartView />}
       {currentView === 'view3' && <View3 />}
       {currentView === 'about' && <About />}
+      <Footer />
     </div>
   );
 }

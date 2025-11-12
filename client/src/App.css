@@ -1,8 +1,7 @@
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .logo {
@@ -102,16 +101,14 @@ body {
 
 /* Home Page Styles */
 .home-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
+  position: relative;       
+  min-height: 100vh;        
+  width: 100%;              
+  overflow-x: hidden;       
 }
 
 .background-video {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -123,14 +120,16 @@ body {
 .overlay {
   position: relative;
   width: 100%;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.4);
+  min-height: 100vh;
+  background-color: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   z-index: 1;
+  padding-bottom: 2rem; 
 }
+
 
 .home-title {
   font-size: 3.75rem;
@@ -150,6 +149,14 @@ body {
   margin: 0 auto;
   text-align: center;
   padding: 0 1rem;
+}
+
+.home-title {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.home-subtitle {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 @keyframes pulse {
@@ -318,4 +325,47 @@ body {
   text-align: center;
   font-size: 20px;
   margin-bottom: 20px;
+}
+
+/* Footer Styles */
+footer {
+  background-color: rgba(0, 0, 0, 0.8);
+  border-top: 1px solid rgba(34, 197, 94, 0.3);
+  color: rgb(209, 213, 219);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+footer p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+
+footer a {
+  color: rgb(74, 222, 128);
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+footer a:hover {
+  color: rgb(134, 239, 172);
+  text-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+}
+
+footer a:not(:last-child)::after {
+  content: "";
+  margin: 0 0.25rem;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: white;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.app > *:not(footer) {
+  flex-shrink: 0;
 }
