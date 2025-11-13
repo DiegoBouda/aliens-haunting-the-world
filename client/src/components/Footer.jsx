@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer>
-      <p>Created by Ritik Daswani, Roman Bouda, and Diego Tsoi</p>
+      <p>Created by Ritik Daswani, Roman Tsoi, and Diego Bouda</p>
       <p>Data source:
         <a href="https://www.kaggle.com/datasets/sujaykapadnis/haunted-places" 
           target="_blank" 
