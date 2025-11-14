@@ -19,9 +19,7 @@ function App() {
 
       {currentView === 'MapView' && (
         <MapView
-          selectedState={selectedState}
           setSelectedState={setSelectedState}
-          selectedMarker={selectedMarker}
           setSelectedMarker={setSelectedMarker}
         />
       )}

@@ -1,81 +1,128 @@
 import { useState, useEffect } from 'react';
-import MapFilters from '../MapView/Filters/MapFilters';
 import MapContainer from '../MapView/MapContainer';
+import stateNameToCode from '../utils/stateNameToCode';
 
-export default function MapView() {
-  const [timeline, setTimeline] = useState(null);
-  const [range, setRange] = useState({ start: null, end: null });
-  const [states, setStates] = useState([]);
-  const [ufoData, setUfoData] = useState([]);
-  const [hauntedData, setHauntedData] = useState([]);
+export default function MapView({ setSelectedState, setSelectedMarker }) {
+  const [countsByState, setCountsByState] = useState([]);
+  // const [ufoData, setUfoData] = useState([]);
+  // const [hauntedData, setHauntedData] = useState([]);
+  const [zoomedState, setZoomedState] = useState(null);
+  const [baseData, setBaseData] = useState('ufo');
+
+  // --- Fetch aggregated data once ---
 
   useEffect(() => {
-    async function init() {
-      const cachedTimeline = localStorage.getItem('timeline');
-      if (cachedTimeline) {
-        setTimeline(JSON.parse(cachedTimeline));
-      } else {
-        const res = await fetch('/api/timeline/timeRange');
-        const data = await res.json();
-        setTimeline(data);
-        try {
-          localStorage.setItem('timeline', JSON.stringify(data));
-        } catch (e) {
-          throw new Error('Failed to cache timeline: ' + e.message); 
-        }
-      }
-
-      const cachedHaunted = localStorage.getItem('haunted');
-      if (cachedHaunted) {
-        setHauntedData(JSON.parse(cachedHaunted));
-      }else{
-        const res = await fetch('/api/haunted/bare-info-SMALL');
-        const data = await res.json();
-        const coordinatesOnly = data.map(item => ({
-          id: item.id,
-          coordinates: item.coordinates
-        }));
-        setHauntedData(coordinatesOnly);
-
-
-        try {
-          localStorage.setItem('haunted', JSON.stringify(coordinatesOnly));
-        } catch (e) {
-          throw new Error('Failed to cache haunted coordinates: ' + e.message);
-        }
-      }
+    async function fetchAggregated() {
+      const res = await fetch('/api/statistics/regional');
+      const data = await res.json();
+      setCountsByState(data);
     }
-    init();
+    fetchAggregated();
   }, []);
 
+  const transformedCounts = Object.fromEntries(
+    countsByState.map(item => [
+      item.area,
+      baseData === 'ufo' ? item.ufo : item.haunted
+    ])
+  );
 
-  const fetchUfoData = async () => {
-    if (!range.start || !range.end || states.length === 0) return;
-    const res = await fetch('/api/ufo/filteredByTimeAndState', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ start: range.start, end: range.end, states }),
+
+  // --- Handle state click (zoom in) ---
+  const handleStateClick = (stateCode) => {
+    setSelectedState({ code: stateCode });
+    setZoomedState({
+      code: stateCode,
+      center: getStateCenter(stateCode),
+      zoom: 7,
     });
-    const data = await res.json();
-    setUfoData(data);
+  };
+
+  // --- Complete state center coordinates ---
+  const getStateCenter = (code) => {
+    const centers = {
+      AL: [32.806671, -86.791130],
+      AK: [61.370716, -152.404419],
+      AZ: [33.729759, -111.431221],
+      AR: [34.969704, -92.373123],
+      CA: [36.116203, -119.681564],
+      CO: [39.059811, -105.311104],
+      CT: [41.597782, -72.755371],
+      DE: [39.318523, -75.507141],
+      FL: [27.766279, -81.686783],
+      GA: [33.040619, -83.643074],
+      HI: [21.094318, -157.498337],
+      ID: [44.240459, -114.478828],
+      IL: [40.349457, -88.986137],
+      IN: [39.849426, -86.258278],
+      IA: [42.011539, -93.210526],
+      KS: [38.526600, -96.726486],
+      KY: [37.668140, -84.670067],
+      LA: [31.169546, -91.867805],
+      ME: [44.693947, -69.381927],
+      MD: [39.063946, -76.802101],
+      MA: [42.230171, -71.530106],
+      MI: [43.326618, -84.536095],
+      MN: [45.694454, -93.900192],
+      MS: [32.741646, -89.678696],
+      MO: [38.456085, -92.288368],
+      MT: [46.921925, -110.454353],
+      NE: [41.125370, -98.268082],
+      NV: [38.313515, -117.055374],
+      NH: [43.452492, -71.563896],
+      NJ: [40.298904, -74.521011],
+      NM: [34.840515, -106.248482],
+      NY: [42.165726, -74.948051],
+      NC: [35.630066, -79.806419],
+      ND: [47.528912, -99.784012],
+      OH: [40.388783, -82.764915],
+      OK: [35.565342, -96.928917],
+      OR: [44.572021, -122.070938],
+      PA: [40.590752, -77.209755],
+      RI: [41.680893, -71.511780],
+      SC: [33.856892, -80.945007],
+      SD: [44.299782, -99.438828],
+      TN: [35.747845, -86.692345],
+      TX: [31.054487, -97.563461],
+      UT: [40.150032, -111.862434],
+      VT: [44.045876, -72.710686],
+      VA: [37.769337, -78.169968],
+      WA: [47.400902, -121.490494],
+      WV: [38.491226, -80.954456],
+      WI: [44.268543, -89.616508],
+      WY: [42.755966, -107.302490],
+      DC: [38.9072, -77.0369],
+    };
+    return centers[code] || [37.8, -96];
+  };
+
+  // --- Switch between UFO and Haunted view ---
+  const toggleBaseData = () => {
+    console.log(countsByState);
+    setBaseData((prev) => (prev === 'ufo' ? 'haunted' : 'ufo'));
   };
 
   return (
     <div className="view-container dark-gradient">
       <div className="view-content">
-        <h1 className="view-title">View 1: Heat Map</h1>
+        <h1 className="view-title">View 1: US Heat Map</h1>
         <div className="content-section">
+          <div className="flex justify-end mb-2">
+            <button
+              className="px-4 py-2 rounded-lg bg-purple-600 text-white hover:bg-purple-700"
+              onClick={toggleBaseData}
+            >
+              {baseData === 'ufo' ? 'Show Haunted Map' : 'Show UFO Map'}
+            </button>
+          </div>
           <div className="content-card">
-            <h2>Show Heat Map here</h2>   
-            <MapFilters
-              timeline={timeline}
-              range={range}
-              setRange={setRange}
-              states={states}
-              setStates={setStates}
-              onFilterApply={fetchUfoData}
+            <MapContainer
+              mode={baseData}
+              countsByState={transformedCounts}
+              onStateClick={handleStateClick}
+              zoomedState={zoomedState}
+              setSelectedMarker={setSelectedMarker}
             />
-            <MapContainer haunted={hauntedData} ufo={ufoData} />
           </div>
         </div>
       </div>
