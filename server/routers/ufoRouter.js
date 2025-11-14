@@ -273,7 +273,6 @@ router.get('/bare-info/:state', async (req, res) => {
     ).toArray();
 
     res.json(ufos);
-    console.log(ufos);
 
   } catch (err) {
     res.status(500).json({ error: 'Error getting UFO sightings: ' + err });

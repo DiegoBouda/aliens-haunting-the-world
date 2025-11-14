@@ -9,6 +9,7 @@ const ufoIcon = new L.Icon({
 
 export default function UFOMarkers({ data }) {
   const [details, setDetails] = useState({});
+  console.log(data);
 
   const fetchDetails = async (id) => {
     if (details[id]) return;

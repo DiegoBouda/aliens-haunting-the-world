@@ -42,10 +42,10 @@ export default function MapContainer({
       {zoomedState && (
         <>
           {mode === 'ufo' && (
-            <UFOMarkers data={stateMarkers} setSelectedMarker={setSelectedMarker} />
+            <UFOMarkers data={stateMarkers.ufo} setSelectedMarker={setSelectedMarker} />
           )}
           {mode === 'haunted' && (
-            <HauntedMarkers data={stateMarkers} setSelectedMarker={setSelectedMarker} />
+            <HauntedMarkers data={stateMarkers.haunted} setSelectedMarker={setSelectedMarker} />
           )}
         </>
       )}

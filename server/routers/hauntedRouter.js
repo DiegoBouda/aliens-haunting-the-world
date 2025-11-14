@@ -130,13 +130,14 @@ router.get('/bare-info/:state', async (req, res) => {
       normalizedState = entry;
     }
 
-    const haunted = await db.readAll(process.env.HAUNTED_COLLECTION, {
-      filter: { state: normalizedState },
-      projection: {
-        _id: 1,
-        'location.coordinates': 1
-      }
-    });
+    await db.setCollection(process.env.HAUNTED_COLLECTION);
+
+    const haunted = await db.collection.find(
+      { state: { $regex: `^${normalizedState}$`, $options: 'i' } } // case-insensitive
+    ).project({
+      _id: 1,
+      'location.coordinates': 1
+    }).toArray();
 
     res.json(haunted);
   } catch (err) {

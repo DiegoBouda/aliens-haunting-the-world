@@ -5,10 +5,19 @@ export default function MapView({ setSelectedState, setSelectedMarker }) {
   const [countsByState, setCountsByState] = useState([]);
   const [zoomedState, setZoomedState] = useState(null);
   const [baseData, setBaseData] = useState('ufo');
-  const [stateMarkers, setStateMarkers] = useState([]);
+  const [stateMarkers, setStateMarkers] = useState({ ufo: [], haunted: [] });
 
-  const getStateCenter = (stateCode) => [37.8, -96]; // USA center
-
+  const getStateCenter = (stateCode) => {
+    // You can create a mapping from state codes to lat/lng for proper zoom
+    const stateCenters = {
+      CA: [36.7783, -119.4179],
+      TX: [31.9686, -99.9018],
+      MN: [46.7296, -94.6859],
+      AZ: [34.0489, -111.0937],
+      // add all states here...
+    };
+    return stateCenters[stateCode] || [37.8, -96]; // fallback: US center
+  };
 
   useEffect(() => {
     async function fetchAggregated() {
@@ -28,10 +37,15 @@ export default function MapView({ setSelectedState, setSelectedMarker }) {
 
   const handleStateClick = async (stateCode) => {
     setSelectedState({ code: stateCode });
-    const res = await fetch(`/api/${baseData}/bare-info/${stateCode}`);
-    const minimalMarkers = await res.json();
-    console.log(minimalMarkers);
-    setStateMarkers(minimalMarkers);
+
+    // Fetch both UFO and Haunted for the selected state
+    const [ufoRes, hauntedRes] = await Promise.all([
+      fetch(`/api/ufo/bare-info/${stateCode}`),
+      fetch(`/api/haunted/bare-info/${stateCode}`)
+    ]);
+    const [ufoMarkers, hauntedMarkers] = await Promise.all([ufoRes.json(), hauntedRes.json()]);
+
+    setStateMarkers({ ufo: ufoMarkers, haunted: hauntedMarkers });
 
     setZoomedState({
       code: stateCode,
@@ -40,14 +54,12 @@ export default function MapView({ setSelectedState, setSelectedMarker }) {
     });
   };
 
-  const toggleBaseData = () => {
-    setBaseData(prev => prev === 'ufo' ? 'haunted' : 'ufo');
-  };
+  const toggleBaseData = () => setBaseData(prev => prev === 'ufo' ? 'haunted' : 'ufo');
 
   return (
     <div className="view-container dark-gradient">
       <div className="view-content">
-        <h1 className="view-title">View 1: US Heat Map</h1>
+        <h1 className="view-title">US Heat Map</h1>
         <div className="content-section">
           <div className="flex justify-end mb-2">
             <button
