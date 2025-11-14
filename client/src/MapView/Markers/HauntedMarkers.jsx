@@ -22,24 +22,27 @@ export default function HauntedMarkers({ data }) {
   };
 
   return data.map((place, i) => {
-    const info = details[place.id];
+    if (!place.location?.coordinates?.length) return null;
+
+    const info = details[place._id];
+    const [lng, lat] = place.location.coordinates;
+
     return (
       <Marker
-        key={place.id || i}
-        position={[place.coordinates[1], place.coordinates[0]]}
+        key={place._id || i}
+        position={[lat, lng]}
         icon={hauntedIcon}
         eventHandlers={{
-          click: () => fetchDetails(place.id),
+          click: () => fetchDetails(place._id),
         }}
       >
         <Popup>
-          {info ? 
+          {info ? (
             <>
               <b>{info.city}, {info.state}</b><br />
               {info.description}
             </>
-            : <>Loading haunted place details...</>
-          }
+          ) : <>Loading haunted place details...</>}
         </Popup>
       </Marker>
     );

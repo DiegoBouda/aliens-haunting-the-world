@@ -229,10 +229,10 @@ router.get('/byId/:id', async (req, res) => {
 });
 
 
-router.get('/bare-info', async (req, res) => {
-  console.log('GETTING UFO FOR ', req.query);
+router.get('/bare-info/:state', async (req, res) => {
+  console.log('GETTING UFO FOR ', req.params);
   try {
-    let { state } = req.query;
+    let { state } = req.params;
     if (!state) {
       return res.status(400).json({ error: 'State is required' });
     }
@@ -241,21 +241,24 @@ router.get('/bare-info', async (req, res) => {
     let normalizedState = state;
 
     if (state.length > 2) {
-      const entry = Object.entries(statesMap).find(
-        (full) => full.toLowerCase() === state.toLowerCase()
-      );
+      // find entry where value matches state name
+      const entry = Object.entries(statesMap)
+        .find(([abbr, name]) => name.toLowerCase() === state.toLowerCase());
+
+      console.log(entry);
+
       if (!entry) {
         return res.status(400).json({ error: 'Invalid state name' });
       }
-      normalizedState = entry[0];
+      normalizedState = entry[0]; // store abbreviation
     } else {
-
       const upper = state.toUpperCase();
       if (!statesMap[upper]) {
         return res.status(400).json({ error: 'Invalid state abbreviation' });
       }
       normalizedState = upper;
     }
+
 
     await db.setCollection(process.env.UFO_COLLECTION);
 
@@ -270,6 +273,7 @@ router.get('/bare-info', async (req, res) => {
     ).toArray();
 
     res.json(ufos);
+    console.log(ufos);
 
   } catch (err) {
     res.status(500).json({ error: 'Error getting UFO sightings: ' + err });

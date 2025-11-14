@@ -28,8 +28,9 @@ export default function MapView({ setSelectedState, setSelectedMarker }) {
 
   const handleStateClick = async (stateCode) => {
     setSelectedState({ code: stateCode });
-    const res = await fetch(`/api/${baseData}/bare-info?state=${stateCode}`);
+    const res = await fetch(`/api/${baseData}/bare-info/${stateCode}`);
     const minimalMarkers = await res.json();
+    console.log(minimalMarkers);
     setStateMarkers(minimalMarkers);
 
     setZoomedState({

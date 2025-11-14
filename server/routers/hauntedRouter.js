@@ -101,33 +101,49 @@ router.get('/client_stub', async (req, res) => {
  *       500:
  *         description: Error retrieving haunted places
  */
-router.get('/bare-info', async (req, res) => {
-  console.log('GETTING HAUNTED FOR ', req.query);
+router.get('/bare-info/:state', async (req, res) => {
+  console.log('GETTING HAUNTED FOR ', req.params);
   try {
-    let { state } = req.query;
+    let { state } = req.params;
     if (!state) {
       return res.status(400).json({ error: 'State is required' });
     }
     state = state.trim();
+
+    let normalizedState = state;
+
     if (state.length === 2) {
+      // If it's an abbreviation, convert to full state name
       const upper = state.toUpperCase();
       if (!statesMap[upper]) {
         return res.status(400).json({ error: 'Invalid state abbreviation' });
       }
-      state = statesMap[upper];
+      normalizedState = statesMap[upper];
+    } else {
+      // If it's a full state name, validate it exists
+      const entry = Object.values(statesMap).find(
+        name => name.toLowerCase() === state.toLowerCase()
+      );
+      if (!entry) {
+        return res.status(400).json({ error: 'Invalid state name' });
+      }
+      normalizedState = entry;
     }
+
     const haunted = await db.readAll(process.env.HAUNTED_COLLECTION, {
-      filter: { state },
+      filter: { state: normalizedState },
       projection: {
         _id: 1,
         'location.coordinates': 1
       }
     });
+
     res.json(haunted);
   } catch (err) {
     res.status(500).json({ error: 'Error getting Haunted Places: ' + err });
   }
 });
+
 
 /**
  * @swagger

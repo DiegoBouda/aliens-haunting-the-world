@@ -22,18 +22,22 @@ export default function UFOMarkers({ data }) {
   };
 
   return data.map((sighting, i) => {
+    if (!sighting.location?.coordinates?.length) return null;
+
     const info = details[sighting._id];
+    const [lng, lat] = sighting.location.coordinates;
+
     return (
       <Marker
         key={sighting._id || i}
-        position={[sighting.latitude, sighting.longitude]}
+        position={[lat, lng]}
         icon={ufoIcon}
         eventHandlers={{
           click: () => fetchDetails(sighting._id),
         }}
       >
         <Popup>
-          {info ? 
+          {info ? (
             <>
               <b>{info.city}, {info.state}</b><br />
               <b>Date:</b> {info.datetime}<br />
@@ -41,8 +45,7 @@ export default function UFOMarkers({ data }) {
               <b>Duration:</b> {info.duration}<br />
               <b>Description:</b> {info.comments}
             </>
-            : <>Loading sighting details...</>
-          }
+          ) : <>Loading sighting details...</>}
         </Popup>
       </Marker>
     );
