@@ -3,6 +3,23 @@ import { db } from '../db/db.js';
 import { ObjectId } from 'mongodb';
 
 
+const statesMap = {
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas',
+  CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
+  FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho',
+  IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas',
+  KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland',
+  MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi',
+  MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada',
+  NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York',
+  NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+  OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+  SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah',
+  VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia',
+  WI: 'Wisconsin', WY: 'Wyoming'
+};
+
+
 const router = express.Router();
 
 /**
@@ -210,6 +227,55 @@ router.get('/byId/:id', async (req, res) => {
     res.status(500).json({ error: 'Error fetching sighting by ID: ' + err });
   }
 });
+
+
+router.get('/bare-info', async (req, res) => {
+  console.log('GETTING UFO FOR ', req.query);
+  try {
+    let { state } = req.query;
+    if (!state) {
+      return res.status(400).json({ error: 'State is required' });
+    }
+    state = state.trim();
+
+    let normalizedState = state;
+
+    if (state.length > 2) {
+      const entry = Object.entries(statesMap).find(
+        (full) => full.toLowerCase() === state.toLowerCase()
+      );
+      if (!entry) {
+        return res.status(400).json({ error: 'Invalid state name' });
+      }
+      normalizedState = entry[0];
+    } else {
+
+      const upper = state.toUpperCase();
+      if (!statesMap[upper]) {
+        return res.status(400).json({ error: 'Invalid state abbreviation' });
+      }
+      normalizedState = upper;
+    }
+
+    await db.setCollection(process.env.UFO_COLLECTION);
+
+    const ufos = await db.collection.find(
+      { state: normalizedState.toLowerCase() },
+      {
+        projection: {
+          _id: 1,
+          'location.coordinates': 1
+        }
+      }
+    ).toArray();
+
+    res.json(ufos);
+
+  } catch (err) {
+    res.status(500).json({ error: 'Error getting UFO sightings: ' + err });
+  }
+});
+
 
 
 export default router;

@@ -4,6 +4,23 @@ import { ObjectId } from 'mongodb';
 
 const router = express.Router();
 
+const statesMap = {
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas',
+  CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
+  FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho',
+  IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas',
+  KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland',
+  MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi',
+  MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada',
+  NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York',
+  NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+  OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+  SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah',
+  VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia',
+  WI: 'Wisconsin', WY: 'Wyoming'
+};
+
+
 // await db.connect(process.env.DB_NAME);
 // db.setCollection(process.env.HAUNTED_COLLECTION);
 
@@ -85,9 +102,26 @@ router.get('/client_stub', async (req, res) => {
  *         description: Error retrieving haunted places
  */
 router.get('/bare-info', async (req, res) => {
+  console.log('GETTING HAUNTED FOR ', req.query);
   try {
+    let { state } = req.query;
+    if (!state) {
+      return res.status(400).json({ error: 'State is required' });
+    }
+    state = state.trim();
+    if (state.length === 2) {
+      const upper = state.toUpperCase();
+      if (!statesMap[upper]) {
+        return res.status(400).json({ error: 'Invalid state abbreviation' });
+      }
+      state = statesMap[upper];
+    }
     const haunted = await db.readAll(process.env.HAUNTED_COLLECTION, {
-      projection: { 'location.coordinates': 1, _id: 0 } 
+      filter: { state },
+      projection: {
+        _id: 1,
+        'location.coordinates': 1
+      }
     });
     res.json(haunted);
   } catch (err) {

@@ -20,21 +20,33 @@ function MapController({ zoomedState }) {
   return null;
 }
 
+// MapContainer.jsx
+
 export default function MapContainer({
-  mode, countsByState, onStateClick, haunted, ufo, zoomedState, setSelectedMarker
+  mode,
+  countsByState,
+  onStateClick,
+  zoomedState,
+  stateMarkers,
+  setSelectedMarker,
 }) {
   return (
     <LeafletMap center={[37.8, -96]} zoom={4} style={{ height: '80vh', width: '100%' }}>
       <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       <MapController zoomedState={zoomedState} />
+
       {!zoomedState && (
         <HeatMapLayer countsByState={countsByState} onStateClick={onStateClick} />
       )}
+
       {zoomedState && (
         <>
-          {mode === 'ufo' && <UFOMarkers data={ufo} setSelectedMarker={setSelectedMarker} />}
-          {mode === 'haunted' 
-          && <HauntedMarkers data={haunted} setSelectedMarker={setSelectedMarker} />}
+          {mode === 'ufo' && (
+            <UFOMarkers data={stateMarkers} setSelectedMarker={setSelectedMarker} />
+          )}
+          {mode === 'haunted' && (
+            <HauntedMarkers data={stateMarkers} setSelectedMarker={setSelectedMarker} />
+          )}
         </>
       )}
     </LeafletMap>

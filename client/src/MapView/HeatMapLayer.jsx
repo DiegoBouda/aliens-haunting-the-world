@@ -39,7 +39,6 @@ export default function HeatMapLayer({ countsByState, onStateClick }) {
   const style = (feature) => {
     const name = feature.properties.NAME;
     const count = countsByState[name] || 0;
-    console.log('name:', name, ' count:', count);
     return {
       fillColor: getColor(count),
       weight: 1,
@@ -52,7 +51,7 @@ export default function HeatMapLayer({ countsByState, onStateClick }) {
   const onEachFeature = (feature, layer) => {
     layer.on({
       click: () => {
-        onStateClick(feature.properties.postal);
+        onStateClick(feature.properties.NAME);
       }
     });
   };
