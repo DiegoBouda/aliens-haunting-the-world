@@ -2,6 +2,22 @@ import { useEffect, useState } from 'react';
 import BarChart from '../components/BarChart';
 import StateSelector from '../components/StateSelector';
 
+const stateNameToCode = {
+  'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR',
+  'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE',
+  'Florida': 'FL', 'Georgia': 'GA', 'Hawaii': 'HI', 'Idaho': 'ID',
+  'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS',
+  'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD',
+  'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS',
+  'Missouri': 'MO', 'Montana': 'MT', 'Nebraska': 'NE', 'Nevada': 'NV',
+  'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY',
+  'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH', 'Oklahoma': 'OK',
+  'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC',
+  'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT',
+  'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV',
+  'Wisconsin': 'WI', 'Wyoming': 'WY'
+};
+
 export default function ChartView({ selectedState, setSelectedState }) {
   const [data, setData] = useState([]);
   const [visibleStates, setVisibleStates] = useState(10);
@@ -26,8 +42,8 @@ export default function ChartView({ selectedState, setSelectedState }) {
   useEffect(() => {
     if (selectedState && data.length > 0) {
       const match = data.find(
-        (item) =>
-          item.area === selectedState.code);
+        (item) => stateNameToCode[item.area] === selectedState.code
+      );
       setFilteredData(match ? [match] : []);
     } else {
       setFilteredData(data.slice(0, visibleStates));

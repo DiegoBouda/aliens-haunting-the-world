@@ -65,6 +65,7 @@ export default function MapView({ setSelectedState, setSelectedMarker, setCurren
     const stateCode = stateNameToCode[stateName];
     if (!stateCode) return;
 
+    console.log(stateCode);
     setSelectedState({ code: stateCode });
 
     const [ufoRes, hauntedRes] = await Promise.all([
