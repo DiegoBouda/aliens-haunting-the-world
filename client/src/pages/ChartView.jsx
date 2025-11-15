@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import BarChart from '../components/BarChart';
 import StateSelector from '../components/StateSelector';
 
-export default function ChartView({ selectedState }) {
+export default function ChartView({ selectedState, setSelectedState }) {
   const [data, setData] = useState([]);
   const [visibleStates, setVisibleStates] = useState(10);
   const [filteredData, setFilteredData] = useState([]);
@@ -27,15 +27,19 @@ export default function ChartView({ selectedState }) {
     if (selectedState && data.length > 0) {
       const match = data.find(
         (item) =>
-          item.area === selectedState.name ||
-          item.code === selectedState.code
-      );
+          item.area === selectedState.code);
       setFilteredData(match ? [match] : []);
     } else {
       setFilteredData(data.slice(0, visibleStates));
     }
   }, [selectedState, data, visibleStates]);
 
+  const handleVisibleStatesChange = (newValue) => {
+    setVisibleStates(newValue);
+    if (selectedState && setSelectedState) {
+      setSelectedState(null);
+    }
+  };
 
   const chartData = {
     labels: filteredData.map((item) => item.area),
@@ -62,7 +66,7 @@ export default function ChartView({ selectedState }) {
             <StateSelector
               total={data.length}
               visibleStates={visibleStates}
-              setVisibleStates={setVisibleStates}
+              setVisibleStates={handleVisibleStatesChange}
             />
             {data.length > 0 ? 
               <BarChart chartData={chartData} />

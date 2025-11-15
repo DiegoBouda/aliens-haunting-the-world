@@ -28,6 +28,7 @@ function App() {
       {currentView === 'ChartView' && 
         <ChartView
           selectedState={selectedState}
+          setSelectedState={setSelectedState}
         />
       }
 

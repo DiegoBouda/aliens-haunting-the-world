@@ -1,15 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export default function SearchBar({ collection, onSelect }) {
   const [search, setSearch] = useState('');
   const [options, setOptions] = useState([]);
   const [selected, setSelected] = useState('');
-
-  useEffect(() => {
-    setSearch('');
-    setOptions([]);
-    setSelected('');
-  }, [collection]);
 
   const handleSearch = async () => {
     if (search.length < 2) return;

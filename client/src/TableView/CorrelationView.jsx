@@ -13,60 +13,40 @@ export default function CorrelationView({ selectedMarker }) {
   const [nearbyMatches, setNearbyMatches] = useState([]);
   const [showManualSearch, setShowManualSearch] = useState(false);
 
-  const effectiveBaseCollection = selectedMarker?.collection || baseCollection;
-  const effectiveTargetCollection = selectedMarker
-    ? selectedMarker.collection === 'ufo'
-      ? 'haunted'
-      : selectedMarker.collection === 'haunted'
-        ? 'ufo'
-        : targetCollection
-    : targetCollection;
+  const basePoint = showManualSearch ? selectedBasePoint : selectedMarker;
+  const baseCol = showManualSearch ? baseCollection : selectedMarker?.collection || baseCollection;
+  const targetCol = showManualSearch ? targetCollection 
+    : selectedMarker?.collection === 'ufo' ? 'haunted' 
+      : selectedMarker?.collection === 'haunted' ? 'ufo' 
+        : targetCollection;
 
-  const effectiveBasePoint = selectedMarker || selectedBasePoint;
+  const fetchNearby = async () => {
+    if (!basePoint?.location) return;
 
-  useEffect(() => {
-    if (!selectedMarker?.location) return;
-
-    const fetchNearby = async () => {
-      const [lng, lat] = selectedMarker.location.coordinates;
-      
-      const base = selectedMarker.collection;
-      const target = selectedMarker.collection === 'ufo' ? 'haunted' : 'ufo';
-      
-      try {
-        const res = await fetch(
-          `/api/correlation/nearby?baseCollection=${base}` +
-          `&targetCollection=${target}` +
-          `&lng=${lng}&lat=${lat}&radius=20`
-        );
-        const data = await res.json();
-        setNearbyMatches(data);
-        setRadius(20); 
-      } catch (err) {
-        console.error(err);
-      }
-    };
-
-    fetchNearby();
-  }, [selectedMarker]);
-
-  const handleSearch = async () => {
-    if (!effectiveBasePoint?.location) return;
-
-    const [lng, lat] = effectiveBasePoint.location.coordinates;
+    const [lng, lat] = basePoint.location.coordinates;
+    const searchRadius = selectedMarker && !showManualSearch ? 20 : radius;
+    
     try {
       const res = await fetch(
-        `/api/correlation/nearby?baseCollection=${effectiveBaseCollection}` +
-        `&targetCollection=${effectiveTargetCollection}` +
-        `&lng=${lng}&lat=${lat}&radius=${radius}`
+        `/api/correlation/nearby?baseCollection=${baseCol}` +
+        `&targetCollection=${targetCol}` +
+        `&lng=${lng}&lat=${lat}&radius=${searchRadius}`
       );
       const data = await res.json();
       setNearbyMatches(data);
+      if (selectedMarker && !showManualSearch) setRadius(20);
     } catch (err) {
       console.error(err);
     }
   };
 
+  useEffect(() => {
+    if (selectedMarker?.location) {
+      fetchNearby();
+    }
+  }, [selectedMarker]);
+
+  
   return (
     <div className="correlation-container">
       <h2 className="view-title">Correlation Explorer</h2>
@@ -74,13 +54,13 @@ export default function CorrelationView({ selectedMarker }) {
       <div className="correlation-selectors">
         <CollectionSelector
           label="Base Collection:"
-          value={effectiveBaseCollection}
+          value={baseCol}
           onChange={setBaseCollection}
           disabled={selectedMarker && !showManualSearch}
         />
         <CollectionSelector
           label="Target Collection:"
-          value={effectiveTargetCollection}
+          value={targetCol}
           onChange={setTargetCollection}
           disabled={selectedMarker && !showManualSearch}
         />
@@ -91,25 +71,30 @@ export default function CorrelationView({ selectedMarker }) {
       {selectedMarker && 
         <button
           className="toggle-search-btn"
-          onClick={() => setShowManualSearch(!showManualSearch)}
+          onClick={() => {
+            setShowManualSearch(!showManualSearch);
+            if (!showManualSearch) {
+              setNearbyMatches([]); 
+            }
+          }}
         >
           {showManualSearch ? 'Hide Manual Search' : 'Manual Search'}
         </button>
       }
 
       {(showManualSearch || !selectedMarker) && 
-        <SearchBar collection={effectiveBaseCollection} onSelect={setSelectedBasePoint} />
+        <SearchBar collection={baseCol} onSelect={setSelectedBasePoint} />
       }
 
       <button
         className="search-btn"
-        onClick={handleSearch}
-        disabled={!effectiveBasePoint?.location}
+        onClick={fetchNearby}
+        disabled={!basePoint?.location}
       >
         Search Nearby
       </button>
 
-      <CorrelationTable matches={nearbyMatches} collection={effectiveTargetCollection} />
+      <CorrelationTable matches={nearbyMatches} collection={targetCol} />
     </div>
   );
 }
