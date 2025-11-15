@@ -7,7 +7,7 @@ const ufoIcon = new L.Icon({
   iconSize: [25, 25],
 });
 
-export default function UFOMarkers({ data }) {
+export default function UFOMarkers({ data, setSelectedMarker, setCurrentView }) {
   const [details, setDetails] = useState({});
   console.log(data);
 
@@ -38,15 +38,24 @@ export default function UFOMarkers({ data }) {
         }}
       >
         <Popup>
-          {info ? (
+          {info ? 
             <>
               <b>{info.city}, {info.state}</b><br />
               <b>Date:</b> {info.datetime}<br />
               <b>Shape:</b> {info.shape}<br />
               <b>Duration:</b> {info.duration}<br />
-              <b>Description:</b> {info.comments}
+              <b>Description:</b> {info.comments}<br />
+              <button
+                onClick={() => {
+                  setSelectedMarker({ ...sighting, collection: 'ufo' });
+
+                  setCurrentView('TableView');
+                }}
+              >
+                View Nearby Haunted Places
+              </button>
             </>
-          ) : <>Loading sighting details...</>}
+            : <>Loading sighting details...</>}
         </Popup>
       </Marker>
     );

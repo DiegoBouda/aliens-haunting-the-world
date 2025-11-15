@@ -29,6 +29,7 @@ export default function MapContainer({
   zoomedState,
   stateMarkers,
   setSelectedMarker,
+  setCurrentView
 }) {
   return (
     <LeafletMap center={[37.8, -96]} zoom={4} style={{ height: '80vh', width: '100%' }}>
@@ -42,10 +43,12 @@ export default function MapContainer({
       {zoomedState && (
         <>
           {mode === 'ufo' && (
-            <UFOMarkers data={stateMarkers.ufo} setSelectedMarker={setSelectedMarker} />
+            <UFOMarkers data={stateMarkers.ufo} setSelectedMarker={setSelectedMarker}
+              setCurrentView={setCurrentView}/>
           )}
           {mode === 'haunted' && (
-            <HauntedMarkers data={stateMarkers.haunted} setSelectedMarker={setSelectedMarker} />
+            <HauntedMarkers data={stateMarkers.haunted} setSelectedMarker={setSelectedMarker} 
+              setCurrentView={setCurrentView} />
           )}
         </>
       )}

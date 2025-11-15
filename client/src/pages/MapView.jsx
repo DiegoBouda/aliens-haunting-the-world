@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import MapContainer from '../MapView/MapContainer';
 
-export default function MapView({ setSelectedState, setSelectedMarker }) {
+export default function MapView({ setSelectedState, setSelectedMarker, setCurrentView}) {
   const [countsByState, setCountsByState] = useState([]);
   const [zoomedState, setZoomedState] = useState(null);
   const [baseData, setBaseData] = useState('ufo');
@@ -16,7 +16,8 @@ export default function MapView({ setSelectedState, setSelectedMarker }) {
       AZ: [34.0489, -111.0937],
       // add all states here...
     };
-    return stateCenters[stateCode] || [37.8, -96]; // fallback: US center
+    // fallback: US center
+    return stateCenters[stateCode] || [37.8, -96]; 
   };
 
   useEffect(() => {
@@ -78,6 +79,7 @@ export default function MapView({ setSelectedState, setSelectedMarker }) {
               zoomedState={zoomedState}
               stateMarkers={stateMarkers}
               setSelectedMarker={setSelectedMarker}
+              setCurrentView={setCurrentView}
             />
           </div>
         </div>

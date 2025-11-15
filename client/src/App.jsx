@@ -17,24 +17,26 @@ function App() {
       <Navbar currentView={currentView} setCurrentView={setCurrentView} />
       {currentView === 'home' && <Home />}
 
-      {currentView === 'MapView' && (
+      {currentView === 'MapView' && 
         <MapView
           setSelectedState={setSelectedState}
           setSelectedMarker={setSelectedMarker}
+          setCurrentView={setCurrentView}
         />
-      )}
+      }
 
-      {currentView === 'ChartView' && (
+      {currentView === 'ChartView' && 
         <ChartView
           selectedState={selectedState}
         />
-      )}
+      }
 
-      {currentView === 'TableView' && (
+      {currentView === 'TableView' && 
         <TableView
           selectedMarker={selectedMarker}
+          setCurrentView={setCurrentView}
         />
-      )}
+      }
 
       {currentView === 'about' && <About />}
 

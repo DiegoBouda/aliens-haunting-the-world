@@ -7,7 +7,7 @@ const hauntedIcon = new L.Icon({
   iconSize: [25, 25],
 });
 
-export default function HauntedMarkers({ data }) {
+export default function HauntedMarkers({ data, setSelectedMarker, setCurrentView }) {
   const [details, setDetails] = useState({});
 
   const fetchDetails = async (id) => {
@@ -37,12 +37,20 @@ export default function HauntedMarkers({ data }) {
         }}
       >
         <Popup>
-          {info ? (
+          {info ? 
             <>
               <b>{info.city}, {info.state}</b><br />
-              {info.description}
+              <b>{info.description}</b><br />
+              <button
+                onClick={() => {
+                  setSelectedMarker({ ...place, collection: 'haunted' });
+                  setCurrentView('TableView');
+                }}
+              >
+                View Nearby UFOs
+              </button>
             </>
-          ) : <>Loading haunted place details...</>}
+            : <>Loading haunted place details...</>}
         </Popup>
       </Marker>
     );

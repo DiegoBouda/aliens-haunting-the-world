@@ -26,10 +26,10 @@ export default function SearchBar({ collection, onSelect }) {
   };
 
   const handleSelectChange = (e) => {
-    const selectedCity = e.target.value;
-    setSelected(selectedCity);
-    const chosen = options.find(opt => `${opt.city}, ${opt.state}` === selectedCity);
-    if (chosen) onSelect(chosen);
+    const index = e.target.value;        
+    const chosen = options[index];        
+    setSelected(index);                    
+    if (chosen) onSelect(chosen);          
   };
 
   return (
@@ -48,11 +48,8 @@ export default function SearchBar({ collection, onSelect }) {
           <select value={selected} onChange={handleSelectChange}>
             <option value="">Select</option>
             {options.map((opt, i) => 
-              <option
-                key={opt._id || `${opt.city}-${opt.state}-${i}`}
-                value={`${opt.city}, ${opt.state}`}
-              >
-                {opt.city}, {opt.state}, ({opt.location.coordinates[1].toFixed(3)},
+              <option key={i} value={i}>
+                {opt.city}, {opt.state} ({opt.location.coordinates[1].toFixed(3)}, 
                 {opt.location.coordinates[0].toFixed(3)})
               </option>
             )}
