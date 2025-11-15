@@ -103,9 +103,9 @@ export default function MapView({ setSelectedState, setSelectedMarker, setCurren
 
   // Refresh button handler
   const handleRefresh = () => {
-    setBaseData('ufo');              // back to heatmap
-    setZoomedState(null);             // reset zoom
-    setVisibleMarkers({ ufo: [], haunted: [] }); // clear markers
+    setBaseData('ufo');
+    setZoomedState(null);
+    setVisibleMarkers({ ufo: [], haunted: [] });
   };
 
   return (

@@ -243,14 +243,14 @@ router.get('/bare-info/:state', async (req, res) => {
     if (state.length > 2) {
       // find entry where value matches state name
       const entry = Object.entries(statesMap)
+        // eslint-disable-next-line no-unused-vars
         .find(([abbr, name]) => name.toLowerCase() === state.toLowerCase());
 
-      console.log(entry);
 
       if (!entry) {
         return res.status(400).json({ error: 'Invalid state name' });
       }
-      normalizedState = entry[0]; // store abbreviation
+      normalizedState = entry[0];
     } else {
       const upper = state.toUpperCase();
       if (!statesMap[upper]) {
