@@ -133,7 +133,7 @@ router.get('/bare-info/:state', async (req, res) => {
     await db.setCollection(process.env.HAUNTED_COLLECTION);
 
     const haunted = await db.collection.find(
-      { state: { $regex: `^${normalizedState}$`, $options: 'i' } } // case-insensitive
+      { state: { $regex: `^${normalizedState}$`, $options: 'i' } } 
     ).project({
       _id: 1,
       'location.coordinates': 1
