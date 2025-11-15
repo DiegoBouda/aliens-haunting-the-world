@@ -100,17 +100,30 @@ export default function MapView({ setSelectedState, setSelectedMarker, setCurren
     setVisibleMarkers({ ...visibleMarkers, [baseData === 'ufo' ? 'haunted' : 'ufo']: [] });
   };
 
+  // Refresh button handler
+  const handleRefresh = () => {
+    setBaseData('ufo');              // back to heatmap
+    setZoomedState(null);             // reset zoom
+    setVisibleMarkers({ ufo: [], haunted: [] }); // clear markers
+  };
+
   return (
     <div className="view-container dark-gradient">
       <div className="view-content">
         <h1 className="view-title">US Heat Map</h1>
         <div className="content-section">
-          <div className="flex justify-end mb-2">
+          <div className="flex justify-end mb-2 gap-2">
             <button
               className="px-4 py-2 rounded-lg bg-purple-600 text-white hover:bg-purple-700"
               onClick={toggleBaseData}
             >
               {baseData === 'ufo' ? 'Show Haunted Map' : 'Show UFO Map'}
+            </button>
+            <button
+              className="px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700"
+              onClick={handleRefresh}
+            >
+              Refresh
             </button>
           </div>
 
